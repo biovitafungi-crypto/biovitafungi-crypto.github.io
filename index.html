@@ -1,4 +1,4 @@
-<!-- VERSION: 2026-12-13-v15 — imágenes en /img, precios al 13/12/2026 (goteros $26.900), triple extracción. Todos los links de compra deben ir a biovitafungi.mitiendanube.com (los /productos/ no existen en www.biovitafungi.com). -->
+<!-- VERSION: 2026-12-21-v16 — web como tienda principal: botones Comprar con link al carrito de TiendaNube (/cart-link/VARIANTE-1), packs a $73.500. Antes: 2026-12-13-v15 — imágenes en /img, precios al 13/12/2026 (goteros $26.900), triple extracción. Todos los links de compra deben ir a biovitafungi.mitiendanube.com (los /productos/ no existen en www.biovitafungi.com). -->
 <!DOCTYPE html>
 <html lang="es-AR">
 <head>
@@ -549,6 +549,14 @@
   }
   .pick a.buy:hover{background:var(--ink);color:var(--cream);}
 
+  .ladder{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:center;background:var(--moss-deep);color:var(--cream);border-radius:14px;padding:14px 20px;margin:-8px 0 26px;font-size:13.5px;}
+  .ladder strong{font-family:'Fraunces',serif;font-style:italic;font-weight:500;color:var(--gold);font-size:16px;}
+  .ladder span{opacity:.92}
+  .ladder span+span::before{content:"·";margin-right:18px;opacity:.5}
+  .pick{position:relative;}
+  .pick h3 .pick-sub{display:block;font-size:12.5px;color:var(--earth-soft);font-weight:400;margin-top:4px;}
+  .pack-ship{display:inline-block;margin-left:6px;font-size:10.5px;background:var(--moss);color:var(--cream);border-radius:999px;padding:1px 8px;}
+  .picks-packs .pick .ph-image img{object-fit:cover;width:100%;height:100%;}
   /* ================= CIENCIA ================= */
   #ciencia{background:var(--moss-deep);color:var(--beige-light);}
   .ciencia-grid{display:grid;grid-template-columns:0.95fr 1.05fr;gap:70px;align-items:center;}
@@ -916,7 +924,7 @@
     <div class="hero-visual">
       <div class="hero-glow"></div>
       <div class="ph-image photo hero-bottle no-credit"><img src="img/hero-melena-de-leon.webp" alt="Melena de León (Hericium erinaceus) creciendo sobre la madera" width="640" height="642" fetchpriority="high"></div>
-      <a class="hero-product" href="https://biovitafungi.mitiendanube.com/productos/extracto-triple-melena-de-leon-50ml-biovita/" target="_blank" rel="noopener">
+      <a class="hero-product" href="https://biovitafungi.mitiendanube.com/cart-link/1550811710-1" target="_blank" rel="noopener">
         <img src="img/productos/extracto-triple-melena-de-leon.webp" alt="" width="64" height="64" decoding="async">
         <span><span class="hp-k">El más elegido</span><span class="hp-n">Extracto triple Melena de León · 50 ml</span><span class="hp-p">$26.900<span>Comprar</span></span></span>
       </a>
@@ -939,21 +947,21 @@
         <h3>Extracto triple Melena de León 50ml</h3>
         <div class="price-row"><span class="price-now">$26.900</span></div>
         <span class="band-reviews">$25.555 con transferencia</span>
-        <a class="buy" href="https://biovitafungi.mitiendanube.com/productos/extracto-triple-melena-de-leon-50ml-biovita/" target="_blank" rel="noopener">Comprar</a>
+        <a class="buy" href="https://biovitafungi.mitiendanube.com/cart-link/1550811710-1" target="_blank" rel="noopener">Comprar</a>
       </div>
       <div class="band-card reveal">
         <div class="ph-image photo no-credit"><img src="img/productos/extracto-triple-reishi.webp" alt="Lámina ilustrada de Reishi, extracto triple BioVita" width="600" height="600" loading="lazy" decoding="async"></div>
         <h3>Extracto triple Reishi 50ml</h3>
         <div class="price-row"><span class="price-now">$26.900</span></div>
         <span class="band-reviews">$25.555 con transferencia</span>
-        <a class="buy" href="https://biovitafungi.mitiendanube.com/productos/extracto-triple-reishi-50ml-biovita/" target="_blank" rel="noopener">Comprar</a>
+        <a class="buy" href="https://biovitafungi.mitiendanube.com/cart-link/1550909715-1" target="_blank" rel="noopener">Comprar</a>
       </div>
       <div class="band-card reveal">
         <div class="ph-image photo no-credit"><img src="img/productos/extracto-triple-cordyceps.webp" alt="Lámina ilustrada de Cordyceps, extracto triple BioVita" width="600" height="600" loading="lazy" decoding="async"></div>
         <h3>Extracto triple Cordyceps 50ml</h3>
         <div class="price-row"><span class="price-now">$26.900</span></div>
         <span class="band-reviews">$25.555 con transferencia</span>
-        <a class="buy" href="https://biovitafungi.mitiendanube.com/productos/extracto-triple-cordyceps-50ml-biovita/" target="_blank" rel="noopener">Comprar</a>
+        <a class="buy" href="https://biovitafungi.mitiendanube.com/cart-link/1550903120-1" target="_blank" rel="noopener">Comprar</a>
       </div>
     </div>
   </div>
@@ -1064,77 +1072,137 @@
     </div>
 
     <div class="picks-head reveal">
-      <span class="mono">Los preferidos de la comunidad</span>
-      <a href="https://biovitafungi.mitiendanube.com/productos/" target="_blank" rel="noopener">Ver todo el catálogo →</a>
+      <span class="mono">Packs por objetivo · elegí según lo que buscás</span>
+      <a href="#extractos">Ver los 12 extractos →</a>
+    </div>
+    <div class="ladder reveal">
+      <strong>Llevá más, pagá menos</strong>
+      <span>1 gotero $26.900</span><span>2 por $45.000</span><span>3 por $73.500 + envío gratis</span><span>5 por $85.000 con envío incluido</span>
     </div>
     <p class="swipe-hint" aria-hidden="true">Deslizá para ver más →</p>
-    <div class="picks-grid picks-grid-3">
+    <div class="picks-grid picks-packs">
       <div class="pick reveal">
-        <div class="ph-image photo no-credit "><img src="img/productos/tripack-biovita.webp" alt="Tripack BioVita: Melena de León, Reishi y Cordyceps" width="720" height="720" loading="lazy" decoding="async"></div>
-        <h3>Tripack BioVita | Melena de León + Reishi + Cordyceps (3 x 50ml)</h3>
+        <span class="new-tag mono">Más vendido</span>
+        <div class="ph-image photo no-credit"><img src="img/productos/kit-descanso.webp" alt="Kit Dormir mejor BioVita: Reishi + Lavanda + Ashwagandha (3 x 50 ml)" width="720" height="720" loading="lazy" decoding="async"></div>
+        <h3>Kit Dormir mejor<span class="pick-sub">Reishi + Lavanda + Ashwagandha (3 x 50 ml)</span></h3>
         <div class="price-row">
-          <span class="price-now">$64.900</span>
+          <span class="price-now">$73.500</span>
           <span class="price-was">$80.700</span>
         </div>
-        <span class="price-transfer mono">$61.655 con transferencia</span>
-        <span class="price-cuotas">o hasta 24 cuotas según banco</span>
-        <a class="buy" href="https://biovitafungi.mitiendanube.com/productos/tripack-bienestar-adaptogenos-50ml/" target="_blank" rel="noopener">Comprar</a>
+        <span class="price-transfer mono">$69.825 con transferencia <span class="pack-ship">Envío gratis</span></span>
+        <span class="price-cuotas">o en cuotas con tarjeta</span>
+        <a class="buy" href="https://biovitafungi.mitiendanube.com/cart-link/1644644935-1" target="_blank" rel="noopener">Comprar</a>
       </div>
       <div class="pick reveal">
-        <span class="new-tag mono">Nuevo</span>
-        <div class="ph-image photo no-credit"><img src="img/productos/kit-foco.webp" alt="Kit Foco BioVita: Melena de León y Cordyceps" width="720" height="720" loading="lazy" decoding="async"></div>
-        <h3>Kit Foco | Melena de León + Cordyceps (2 x 50ml)</h3>
+        <div class="ph-image photo no-credit"><img src="https://dcdn-us.mitiendanube.com/stores/006/855/377/products/zic7yya3-7ac239236fdc7f986917973245104944-1024-1024.webp" alt="Pack Calma BioVita: Ashwagandha + Lavanda + Melena de León (3 x 50 ml)" width="720" height="720" loading="lazy" decoding="async"></div>
+        <h3>Pack Calma<span class="pick-sub">Ashwagandha + Lavanda + Melena de León (3 x 50 ml)</span></h3>
+        <div class="price-row">
+          <span class="price-now">$73.500</span>
+          <span class="price-was">$80.700</span>
+        </div>
+        <span class="price-transfer mono">$69.825 con transferencia <span class="pack-ship">Envío gratis</span></span>
+        <span class="price-cuotas">o en cuotas con tarjeta</span>
+        <a class="buy" href="https://biovitafungi.mitiendanube.com/cart-link/1660338356-1" target="_blank" rel="noopener">Comprar</a>
+      </div>
+      <div class="pick reveal">
+        <div class="ph-image photo no-credit"><img src="img/productos/kit-foco.webp" alt="Kit Foco y Memoria BioVita: Melena de León + Cordyceps (2 x 50 ml)" width="720" height="720" loading="lazy" decoding="async"></div>
+        <h3>Kit Foco y Memoria<span class="pick-sub">Melena de León + Cordyceps (2 x 50 ml)</span></h3>
         <div class="price-row">
           <span class="price-now">$45.000</span>
           <span class="price-was">$53.800</span>
         </div>
         <span class="price-transfer mono">$42.750 con transferencia</span>
-        <span class="price-cuotas">o hasta 24 cuotas según banco</span>
-        <a class="buy" href="https://biovitafungi.mitiendanube.com/productos/kit-foco-biovita-melena-de-leon-cordyceps-2-x-50ml-1cemw/" target="_blank" rel="noopener">Comprar</a>
+        <span class="price-cuotas">o en cuotas con tarjeta</span>
+        <a class="buy" href="https://biovitafungi.mitiendanube.com/cart-link/1644644914-1" target="_blank" rel="noopener">Comprar</a>
       </div>
       <div class="pick reveal">
-        <span class="new-tag mono">Nuevo</span>
-        <div class="ph-image photo no-credit"><img src="img/productos/kit-descanso.webp" alt="Kit Descanso BioVita: Reishi, Lavanda y Ashwagandha" width="720" height="720" loading="lazy" decoding="async"></div>
-        <h3>Kit Descanso | Reishi + Lavanda + Ashwagandha (3 x 50ml)</h3>
-        <div class="price-row">
-          <span class="price-now">$64.900</span>
-          <span class="price-was">$80.700</span>
-        </div>
-        <span class="price-transfer mono">$61.655 con transferencia</span>
-        <span class="price-cuotas">o hasta 24 cuotas según banco</span>
-        <a class="buy" href="https://biovitafungi.mitiendanube.com/productos/kit-descanso-biovita-reishi-lavanda-ashwagandha-3-x-50ml-8gmrw/" target="_blank" rel="noopener">Comprar</a>
-      </div>
-      <div class="pick reveal">
-        <div class="ph-image photo no-credit "><img src="img/productos/combo-2-extractos.webp" alt="Combo de 2 extractos triples a elección" width="720" height="720" loading="lazy" decoding="async"></div>
-        <h3>Armá tu Combo: 2 Extractos Triples a Elección</h3>
+        <div class="ph-image photo no-credit"><img src="https://dcdn-us.mitiendanube.com/stores/006/855/377/products/womyjgmw-dc595218af2eb9fa1717973246385570-1024-1024.webp" alt="Kit Energía BioVita: Cordyceps + Ashwagandha (2 x 50 ml)" width="720" height="720" loading="lazy" decoding="async"></div>
+        <h3>Kit Energía<span class="pick-sub">Cordyceps + Ashwagandha (2 x 50 ml)</span></h3>
         <div class="price-row">
           <span class="price-now">$45.000</span>
           <span class="price-was">$53.800</span>
         </div>
         <span class="price-transfer mono">$42.750 con transferencia</span>
-        <span class="price-cuotas">o hasta 24 cuotas según banco</span>
-        <a class="buy" href="https://biovitafungi.mitiendanube.com/productos/promo-2-extractos-triples-a-eleccion/" target="_blank" rel="noopener">Comprar</a>
+        <span class="price-cuotas">o en cuotas con tarjeta</span>
+        <a class="buy" href="https://biovitafungi.mitiendanube.com/cart-link/1660338418-1" target="_blank" rel="noopener">Comprar</a>
       </div>
       <div class="pick reveal">
-        <div class="ph-image photo no-credit on-white"><img src="img/productos/crema-tremella-aloe.webp" alt="Pack x2 Crema de Tremella y Aloe vera" width="720" height="720" loading="lazy" decoding="async"></div>
-        <h3>Pack x2 Crema de Tremella y Aloe vera</h3>
+        <div class="ph-image photo no-credit"><img src="https://dcdn-us.mitiendanube.com/stores/006/855/377/products/vao5vo8h-4e7ab31531b989908717973246337270-1024-1024.webp" alt="Pack Defensas BioVita: Cola de pavo + Chaga + Maitake (3 x 50 ml)" width="720" height="720" loading="lazy" decoding="async"></div>
+        <h3>Pack Defensas<span class="pick-sub">Cola de pavo + Chaga + Maitake (3 x 50 ml)</span></h3>
         <div class="price-row">
-          <span class="price-now">$35.000</span>
-          <span class="price-was">$50.000</span>
+          <span class="price-now">$73.500</span>
+          <span class="price-was">$80.700</span>
         </div>
-        <span class="price-transfer mono">$33.250 con transferencia</span>
-        <span class="price-cuotas">o hasta 24 cuotas según banco</span>
-        <a class="buy" href="https://biovitafungi.mitiendanube.com/productos/pack-ahorro-crema-tremella-aloe-vera/" target="_blank" rel="noopener">Comprar</a>
+        <span class="price-transfer mono">$69.825 con transferencia <span class="pack-ship">Envío gratis</span></span>
+        <span class="price-cuotas">o en cuotas con tarjeta</span>
+        <a class="buy" href="https://biovitafungi.mitiendanube.com/cart-link/1660338416-1" target="_blank" rel="noopener">Comprar</a>
       </div>
       <div class="pick reveal">
-        <div class="ph-image photo no-credit fit-cover"><img src="img/productos/micelio-girgolas.webp" alt="Bolsas de micelio en grano de gírgolas" width="720" height="960" loading="lazy" decoding="async"></div>
-        <h3>Micelio en grano de gírgolas (Pleurotus) 1kg</h3>
+        <div class="ph-image photo no-credit"><img src="img/productos/tripack-biovita.webp" alt="Tripack Bienestar Integral BioVita: Melena de León + Reishi + Cordyceps (3 x 50 ml)" width="720" height="720" loading="lazy" decoding="async"></div>
+        <h3>Tripack Bienestar Integral<span class="pick-sub">Melena de León + Reishi + Cordyceps (3 x 50 ml)</span></h3>
         <div class="price-row">
-          <span class="price-now">$30.000</span>
+          <span class="price-now">$73.500</span>
+          <span class="price-was">$80.700</span>
         </div>
-        <span class="price-transfer mono">$28.500 con transferencia</span>
-        <span class="price-cuotas">o hasta 24 cuotas según banco</span>
-        <a class="buy" href="https://biovitafungi.mitiendanube.com/productos/micelio-en-grano-pleurotus-1kg/" target="_blank" rel="noopener">Comprar</a>
+        <span class="price-transfer mono">$69.825 con transferencia <span class="pack-ship">Envío gratis</span></span>
+        <span class="price-cuotas">o en cuotas con tarjeta</span>
+        <a class="buy" href="https://biovitafungi.mitiendanube.com/cart-link/1560274224-1" target="_blank" rel="noopener">Comprar</a>
+      </div>
+      <div class="pick reveal">
+        <div class="ph-image photo no-credit"><img src="https://dcdn-us.mitiendanube.com/stores/006/855/377/products/dfwtxkld-d09cf25543595a30ae17973244756202-1024-1024.webp" alt="Pack Menopausia BioVita: Ashwagandha + Reishi + Melena de León (3 x 50 ml)" width="720" height="720" loading="lazy" decoding="async"></div>
+        <h3>Pack Menopausia<span class="pick-sub">Ashwagandha + Reishi + Melena de León (3 x 50 ml)</span></h3>
+        <div class="price-row">
+          <span class="price-now">$73.500</span>
+          <span class="price-was">$80.700</span>
+        </div>
+        <span class="price-transfer mono">$69.825 con transferencia <span class="pack-ship">Envío gratis</span></span>
+        <span class="price-cuotas">o en cuotas con tarjeta</span>
+        <a class="buy" href="https://biovitafungi.mitiendanube.com/cart-link/1660338314-1" target="_blank" rel="noopener">Comprar</a>
+      </div>
+      <div class="pick reveal">
+        <div class="ph-image photo no-credit"><img src="https://dcdn-us.mitiendanube.com/stores/006/855/377/products/st7b1pdq-e73643914ab3b25ce417973246444354-1024-1024.webp" alt="Kit Hígado y Digestión BioVita: Cardo Mariano + Cola de pavo (2 x 50 ml)" width="720" height="720" loading="lazy" decoding="async"></div>
+        <h3>Kit Hígado y Digestión<span class="pick-sub">Cardo Mariano + Cola de pavo (2 x 50 ml)</span></h3>
+        <div class="price-row">
+          <span class="price-now">$45.000</span>
+          <span class="price-was">$53.800</span>
+        </div>
+        <span class="price-transfer mono">$42.750 con transferencia</span>
+        <span class="price-cuotas">o en cuotas con tarjeta</span>
+        <a class="buy" href="https://biovitafungi.mitiendanube.com/cart-link/1660338424-1" target="_blank" rel="noopener">Comprar</a>
+      </div>
+      <div class="pick reveal">
+        <div class="ph-image photo no-credit"><img src="https://dcdn-us.mitiendanube.com/stores/006/855/377/products/irkpwttk-b2eb485d97874adad717973246501691-1024-1024.webp" alt="Dúo Piel BioVita: Tremella en gotas + Crema de Tremella y Aloe vera" width="720" height="720" loading="lazy" decoding="async"></div>
+        <h3>Dúo Piel<span class="pick-sub">Tremella en gotas + Crema de Tremella y Aloe vera</span></h3>
+        <div class="price-row">
+          <span class="price-now">$45.000</span>
+          <span class="price-was">$51.900</span>
+        </div>
+        <span class="price-transfer mono">$42.750 con transferencia</span>
+        <span class="price-cuotas">o en cuotas con tarjeta</span>
+        <a class="buy" href="https://biovitafungi.mitiendanube.com/cart-link/1660338426-1" target="_blank" rel="noopener">Comprar</a>
+      </div>
+      <div class="pick reveal">
+        <span class="new-tag mono">$17.000 c/u</span>
+        <div class="ph-image photo no-credit"><img src="https://dcdn-us.mitiendanube.com/stores/006/855/377/products/download-a4b06c882caee68cd117971291885253-1024-1024.webp" alt="Pack Regalo x5 BioVita: 5 extractos a elección, envío incluido" width="720" height="720" loading="lazy" decoding="async"></div>
+        <h3>Pack Regalo x5<span class="pick-sub">5 extractos a elección, envío incluido</span></h3>
+        <div class="price-row">
+          <span class="price-now">$85.000</span>
+          <span class="price-was">$134.500</span>
+        </div>
+        <span class="price-transfer mono">$80.750 con transferencia <span class="pack-ship">Envío gratis</span></span>
+        <span class="price-cuotas">o en cuotas con tarjeta</span>
+        <a class="buy" href="https://biovitafungi.mitiendanube.com/productos/oferta-5-extractos-a-eleccion-de-50ml-envio-incluido-1fb9z/" target="_blank" rel="noopener">Elegir mis extractos</a>
+      </div>
+      <div class="pick reveal">
+        <div class="ph-image photo no-credit"><img src="img/productos/combo-2-extractos.webp" alt="Armá tu Combo x2 BioVita: 2 extractos a elección" width="720" height="720" loading="lazy" decoding="async"></div>
+        <h3>Armá tu Combo x2<span class="pick-sub">2 extractos a elección</span></h3>
+        <div class="price-row">
+          <span class="price-now">$45.000</span>
+          <span class="price-was">$53.800</span>
+        </div>
+        <span class="price-transfer mono">$42.750 con transferencia</span>
+        <span class="price-cuotas">o en cuotas con tarjeta</span>
+        <a class="buy" href="https://biovitafungi.mitiendanube.com/productos/promo-2-extractos-triples-a-eleccion/" target="_blank" rel="noopener">Elegir mis extractos</a>
       </div>
     </div>
 
@@ -1152,7 +1220,7 @@
         </div>
         <span class="price-transfer mono">$23.750 con transferencia</span>
         <span class="price-cuotas">o en cuotas con tarjeta</span>
-        <a class="buy" href="https://biovitafungi.mitiendanube.com/productos/crema-50ml-de-tremella-y-aloe-vera/" target="_blank" rel="noopener">Comprar</a>
+        <a class="buy" href="https://biovitafungi.mitiendanube.com/cart-link/1550911411-1" target="_blank" rel="noopener">Comprar</a>
       </div>
       <div class="pick reveal">
         <div class="ph-image photo no-credit fit-cover"><img src="img/productos/micelio-reishi.webp" alt="Reishi creciendo sobre un tronco" width="720" height="720" loading="lazy" decoding="async"></div>
@@ -1163,7 +1231,7 @@
         </div>
         <span class="price-transfer mono">$19.000 con transferencia</span>
         <span class="price-cuotas">o en cuotas con tarjeta</span>
-        <a class="buy" href="https://biovitafungi.mitiendanube.com/productos/micelio-en-grano-reishi-1kg/" target="_blank" rel="noopener">Comprar</a>
+        <a class="buy" href="https://biovitafungi.mitiendanube.com/cart-link/1557702375-1" target="_blank" rel="noopener">Comprar</a>
       </div>
       <div class="pick reveal">
         <div class="ph-image photo no-credit"><img src="img/productos/extracto-triple-cola-de-pavo.webp" alt="Cola de pavo deshidratada 1kg" width="600" height="600" loading="lazy" decoding="async"></div>
@@ -1173,7 +1241,7 @@
         </div>
         <span class="price-transfer mono">$118.750 con transferencia</span>
         <span class="price-cuotas">o en cuotas con tarjeta</span>
-        <a class="buy" href="https://biovitafungi.mitiendanube.com/productos/1kg-cola-de-pavo-deshidratada-1q9e2/" target="_blank" rel="noopener">Comprar</a>
+        <a class="buy" href="https://biovitafungi.mitiendanube.com/cart-link/1567236062-1" target="_blank" rel="noopener">Comprar</a>
       </div>
       <div class="pick reveal">
         <div class="ph-image photo no-credit"><img src="img/productos/extracto-triple-cola-de-pavo.webp" alt="Cola de pavo deshidratada 2kg" width="600" height="600" loading="lazy" decoding="async"></div>
@@ -1183,7 +1251,7 @@
         </div>
         <span class="price-transfer mono">$190.000 con transferencia</span>
         <span class="price-cuotas">o en cuotas con tarjeta</span>
-        <a class="buy" href="https://biovitafungi.mitiendanube.com/productos/2kg-de-cola-de-pavo-deshidratada-1gguc/" target="_blank" rel="noopener">Comprar</a>
+        <a class="buy" href="https://biovitafungi.mitiendanube.com/cart-link/1567236820-1" target="_blank" rel="noopener">Comprar</a>
       </div>
       <div class="pick reveal">
         <div class="ph-image photo no-credit on-white"><img src="img/productos/encapsuladora.webp" alt="Encapsuladora #00 BioVita" width="719" height="719" loading="lazy" decoding="async"></div>
@@ -1194,7 +1262,7 @@
         </div>
         <span class="price-transfer mono">$121.125 con transferencia</span>
         <span class="price-cuotas">o en cuotas con tarjeta</span>
-        <a class="buy" href="https://biovitafungi.mitiendanube.com/productos/encapsuladora-00-biovita-104wf/" target="_blank" rel="noopener">Comprar</a>
+        <a class="buy" href="https://biovitafungi.mitiendanube.com/cart-link/1557705329-1" target="_blank" rel="noopener">Comprar</a>
       </div>
     </div>
 
@@ -1224,7 +1292,7 @@
       <p class="moments-foot">¿Ashwagandha, Chaga, Maitake, Gírgolas o Cardo Mariano? ¿No sabés cuál elegir? <a href="https://wa.me/5492236887802?text=Hola%20BioVita%21%20Quiero%20ayuda%20para%20elegir%20un%20extracto." target="_blank" rel="noopener">Escribinos y te ayudamos</a></p>
     </div>
 
-    <div class="extracts-head reveal">
+    <div class="extracts-head reveal" id="extractos">
       <span class="mono">Elegí tu extracto — línea completa de triple extracción · 12 variedades</span>
       <div class="goal-filter" role="group" aria-label="Filtrar extractos por lo que buscás">
         <span class="goal-label">¿Qué buscás?</span>
@@ -1245,56 +1313,56 @@
         <h3>Extracto triple Melena de León 50ml BioVita</h3>
         <div class="price-row"><span class="price-now">$26.900</span></div>
         <span class="price-transfer mono">$25.555 c/transf.</span><span class="price-cuotas">o en cuotas con tarjeta</span>
-        <a class="buy" href="https://biovitafungi.mitiendanube.com/productos/extracto-triple-melena-de-leon-50ml-biovita/" target="_blank" rel="noopener">Comprar</a>
+        <a class="buy" href="https://biovitafungi.mitiendanube.com/cart-link/1550811710-1" target="_blank" rel="noopener">Comprar</a>
       </div>
       <div class="extract-card reveal" data-goal="calma">
         <div class="ph-image photo no-credit"><img src="img/productos/extracto-triple-reishi.webp" alt="Lámina ilustrada de Reishi" width="600" height="600" loading="lazy" decoding="async"></div>
         <h3>Extracto triple Reishi 50ml BioVita</h3>
         <div class="price-row"><span class="price-now">$26.900</span></div>
         <span class="price-transfer mono">$25.555 c/transf.</span><span class="price-cuotas">o en cuotas con tarjeta</span>
-        <a class="buy" href="https://biovitafungi.mitiendanube.com/productos/extracto-triple-reishi-50ml-biovita/" target="_blank" rel="noopener">Comprar</a>
+        <a class="buy" href="https://biovitafungi.mitiendanube.com/cart-link/1550909715-1" target="_blank" rel="noopener">Comprar</a>
       </div>
       <div class="extract-card reveal" data-goal="energia">
         <div class="ph-image photo no-credit"><img src="img/productos/extracto-triple-cordyceps.webp" alt="Lámina ilustrada de Cordyceps" width="600" height="600" loading="lazy" decoding="async"></div>
         <h3>Extracto triple Cordyceps 50ml BioVita</h3>
         <div class="price-row"><span class="price-now">$26.900</span></div>
         <span class="price-transfer mono">$25.555 c/transf.</span><span class="price-cuotas">o en cuotas con tarjeta</span>
-        <a class="buy" href="https://biovitafungi.mitiendanube.com/productos/extracto-triple-cordyceps-50ml-biovita/" target="_blank" rel="noopener">Comprar</a>
+        <a class="buy" href="https://biovitafungi.mitiendanube.com/cart-link/1550903120-1" target="_blank" rel="noopener">Comprar</a>
       </div>
       <div class="extract-card reveal" data-goal="defensas">
         <div class="ph-image photo no-credit"><img src="img/productos/extracto-triple-cola-de-pavo.webp" alt="Lámina ilustrada de Cola de pavo" width="600" height="600" loading="lazy" decoding="async"></div>
         <h3>Extracto triple Cola de pavo 50ml BioVita</h3>
         <div class="price-row"><span class="price-now">$26.900</span></div>
         <span class="price-transfer mono">$25.555 c/transf.</span><span class="price-cuotas">o en cuotas con tarjeta</span>
-        <a class="buy" href="https://biovitafungi.mitiendanube.com/productos/extracto-triple-cola-de-pavo-50ml-biovita/" target="_blank" rel="noopener">Comprar</a>
+        <a class="buy" href="https://biovitafungi.mitiendanube.com/cart-link/1550908913-1" target="_blank" rel="noopener">Comprar</a>
       </div>
       <div class="extract-card reveal" data-goal="calma">
         <div class="ph-image photo no-credit"><img src="img/productos/extracto-triple-lavanda.webp" alt="Lámina ilustrada de Lavanda" width="600" height="600" loading="lazy" decoding="async"></div>
         <h3>Extracto triple Lavanda 50ml BioVita</h3>
         <div class="price-row"><span class="price-now">$26.900</span></div>
         <span class="price-transfer mono">$25.555 c/transf.</span><span class="price-cuotas">o en cuotas con tarjeta</span>
-        <a class="buy" href="https://biovitafungi.mitiendanube.com/productos/extracto-triple-lavanda-50ml-biovita/" target="_blank" rel="noopener">Comprar</a>
+        <a class="buy" href="https://biovitafungi.mitiendanube.com/cart-link/1550906569-1" target="_blank" rel="noopener">Comprar</a>
       </div>
       <div class="extract-card reveal" data-goal="piel">
         <div class="ph-image photo no-credit"><img src="img/productos/extracto-triple-tremella.webp" alt="Lámina ilustrada de Tremella" width="600" height="600" loading="lazy" decoding="async"></div>
         <h3>Extracto triple Tremella 50ml BioVita</h3>
         <div class="price-row"><span class="price-now">$26.900</span></div>
         <span class="price-transfer mono">$25.555 c/transf.</span><span class="price-cuotas">o en cuotas con tarjeta</span>
-        <a class="buy" href="https://biovitafungi.mitiendanube.com/productos/extracto-triple-tremella-50ml-biovita/" target="_blank" rel="noopener">Comprar</a>
+        <a class="buy" href="https://biovitafungi.mitiendanube.com/cart-link/1550905275-1" target="_blank" rel="noopener">Comprar</a>
       </div>
       <div class="extract-card reveal" data-goal="energia foco general">
         <div class="ph-image photo no-credit"><img src="img/productos/extracto-triple-blend-mix.webp" alt="Lámina ilustrada de Blend Mix" width="600" height="600" loading="lazy" decoding="async"></div>
         <h3>Extracto triple Blend Mix 50ml BioVita</h3>
         <div class="price-row"><span class="price-now">$26.900</span></div>
         <span class="price-transfer mono">$25.555 c/transf.</span><span class="price-cuotas">o en cuotas con tarjeta</span>
-        <a class="buy" href="https://biovitafungi.mitiendanube.com/productos/extracto-triple-blend-mix-50ml-biovita/" target="_blank" rel="noopener">Comprar</a>
+        <a class="buy" href="https://biovitafungi.mitiendanube.com/cart-link/1550910575-1" target="_blank" rel="noopener">Comprar</a>
       </div>
       <div class="extract-card reveal" data-goal="calma estres">
         <div class="ph-image photo no-credit"><img src="img/productos/extracto-triple-ashwagandha.webp" alt="Lámina ilustrada de Ashwagandha" width="600" height="600" loading="lazy" decoding="async"></div>
         <h3>Extracto triple Ashwagandha 50ml BioVita</h3>
         <div class="price-row"><span class="price-now">$26.900</span></div>
         <span class="price-transfer mono">$25.555 c/transf.</span><span class="price-cuotas">o en cuotas con tarjeta</span>
-        <a class="buy" href="https://biovitafungi.mitiendanube.com/productos/extracto-triple-ashwagandha-50ml-biovita/" target="_blank" rel="noopener">Comprar</a>
+        <a class="buy" href="https://biovitafungi.mitiendanube.com/cart-link/1554296583-1" target="_blank" rel="noopener">Comprar</a>
       </div>
       <div class="extract-card reveal" data-goal="defensas">
         <span class="new-tag mono">Nuevo</span>
@@ -1302,7 +1370,7 @@
         <h3>Extracto triple Chaga 50ml BioVita</h3>
         <div class="price-row"><span class="price-now">$26.900</span></div>
         <span class="price-transfer mono">$25.555 c/transf.</span><span class="price-cuotas">o en cuotas con tarjeta</span>
-        <a class="buy" href="https://biovitafungi.mitiendanube.com/productos/extracto-triple-chaga-50ml-biovita-18nbi/" target="_blank" rel="noopener">Comprar</a>
+        <a class="buy" href="https://biovitafungi.mitiendanube.com/cart-link/1644596447-1" target="_blank" rel="noopener">Comprar</a>
       </div>
       <div class="extract-card reveal" data-goal="defensas">
         <span class="new-tag mono">Nuevo</span>
@@ -1310,7 +1378,7 @@
         <h3>Extracto triple Maitake 50ml BioVita</h3>
         <div class="price-row"><span class="price-now">$26.900</span></div>
         <span class="price-transfer mono">$25.555 c/transf.</span><span class="price-cuotas">o en cuotas con tarjeta</span>
-        <a class="buy" href="https://biovitafungi.mitiendanube.com/productos/extracto-triple-maitake-50ml-biovita-1eil9/" target="_blank" rel="noopener">Comprar</a>
+        <a class="buy" href="https://biovitafungi.mitiendanube.com/cart-link/1644596480-1" target="_blank" rel="noopener">Comprar</a>
       </div>
       <div class="extract-card reveal" data-goal="general">
         <span class="new-tag mono">Nuevo</span>
@@ -1318,7 +1386,7 @@
         <h3>Extracto triple Gírgolas 50ml BioVita</h3>
         <div class="price-row"><span class="price-now">$26.900</span></div>
         <span class="price-transfer mono">$25.555 c/transf.</span><span class="price-cuotas">o en cuotas con tarjeta</span>
-        <a class="buy" href="https://biovitafungi.mitiendanube.com/productos/extracto-triple-girgolas-50ml-biovita-7azal/" target="_blank" rel="noopener">Comprar</a>
+        <a class="buy" href="https://biovitafungi.mitiendanube.com/cart-link/1644596497-1" target="_blank" rel="noopener">Comprar</a>
       </div>
       <div class="extract-card reveal" data-goal="higado">
         <span class="new-tag mono">Nuevo</span>
@@ -1326,7 +1394,7 @@
         <h3>Extracto triple Cardo Mariano 50ml BioVita</h3>
         <div class="price-row"><span class="price-now">$26.900</span></div>
         <span class="price-transfer mono">$25.555 c/transf.</span><span class="price-cuotas">o en cuotas con tarjeta</span>
-        <a class="buy" href="https://biovitafungi.mitiendanube.com/productos/extracto-triple-cardo-mariano-50ml-biovita-48i6u/" target="_blank" rel="noopener">Comprar</a>
+        <a class="buy" href="https://biovitafungi.mitiendanube.com/cart-link/1644596556-1" target="_blank" rel="noopener">Comprar</a>
       </div>
     </div>
   </div>
