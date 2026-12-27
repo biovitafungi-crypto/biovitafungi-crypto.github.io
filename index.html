@@ -1,4 +1,4 @@
-<!-- VERSION: 2026-12-23-v17 — página /revendedores/, sin "Próximamente", aviso BIO10 por WhatsApp. Antes: 2026-12-21-v16c — envío gratis por Andreani desde $73.500 (antes $80.000): packs de $73.500 con envío gratis; web como tienda principal con botones Comprar al carrito de TiendaNube (/cart-link/VARIANTE-1). -->
+<!-- VERSION: 2026-12-27-v18 — Google Analytics G-YWR4171XYZ y evento add_to_cart en los botones Comprar. Antes: 2026-12-23-v17 — página /revendedores/, sin "Próximamente", aviso BIO10 por WhatsApp. Antes: 2026-12-21-v16c — envío gratis por Andreani desde $73.500 (antes $80.000): packs de $73.500 con envío gratis; web como tienda principal con botones Comprar al carrito de TiendaNube (/cart-link/VARIANTE-1). -->
 <!DOCTYPE html>
 <html lang="es-AR">
 <head>
@@ -889,6 +889,9 @@ fbq('track','PageView');
 </script>
 <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=27805030699082921&ev=PageView&noscript=1"></noscript>
 <!-- End Meta Pixel -->
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YWR4171XYZ"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-YWR4171XYZ');</script>
 </head>
 <body>
 
@@ -1978,6 +1981,12 @@ fbq('track','PageView');
  bar.querySelector('.bio10-x').addEventListener('click',close);
  bar.querySelector('.bio10-go').addEventListener('click',function(){if(window.fbq)fbq('track','Lead');close();});
 }catch(e){}})();
+</script>
+<script>
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="/cart-link/"]');if(!a)return;
+var card=a.closest('.pick,.extract,.product,article,div');var name=(card&&card.querySelector('h3')?card.querySelector('h3').textContent.trim():'producto').slice(0,90);
+try{if(window.gtag)gtag('event','add_to_cart',{items:[{item_name:name}]});}catch(err){}
+try{if(window.fbq)fbq('track','AddToCart',{content_name:name});}catch(err){}});
 </script>
 </body>
 </html>
