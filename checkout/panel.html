@@ -46,6 +46,7 @@ var LAB={pendiente_transferencia:'Pendientes de transferencia',comprobante_envia
 function $(s,r){return (r||document).querySelector(s)}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function m(n){return n==null?'a confirmar':'$'+Math.round(n).toLocaleString('es-AR')}
+function wa(p){p=String(p||'').replace(/\D/g,'');if(p.indexOf('54')===0)return p.indexOf('549')===0?p:'549'+p.slice(2);if(p[0]==='0')p=p.slice(1);return '549'+p}
 function f(d){if(!d)return'';var x=new Date(d);return x.toLocaleString('es-AR',{timeZone:'America/Argentina/Buenos_Aires',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'})}
 async function api(p,b){var o={headers:{}};if(b!==undefined){o.method='POST';o.headers['Content-Type']='application/json';o.body=JSON.stringify(b)}var r=await fetch(p,o);var j=await r.json().catch(function(){return{}});if(r.status===401){login();throw new Error('x')}if(!r.ok)throw new Error(j.error||'Error');return j}
 async function init(){var e=await api('/admin/api/estado');if(!e.configurado)return activar();if(!e.sesion)return login();panel()}
@@ -68,7 +69,7 @@ async function pedidos(){var j=await api('/admin/api/pedidos?estado='+(estado===
   return '<div class="card" data-id="'+o.id+'"><div class="row"><div><b>#'+esc(o.number)+'</b> · '+esc(o.customer_name)+'<div class="muted">'+f(o.created_at)+'</div></div><span class="badge b-'+o.status+'">'+esc(o.estado_texto)+'</span></div>'+
   '<table>'+o.items.map(function(i){return '<tr><td>'+i.qty+' × '+esc(i.name)+'</td><td class="r">'+m(i.price*i.qty)+'</td></tr>'}).join('')+
   '<tr><td>Subtotal</td><td class="r">'+m(o.subtotal)+'</td></tr><tr><td>Descuento transferencia '+o.discount_pct+'%</td><td class="r">−'+m(o.discount)+'</td></tr><tr><td>Envío</td><td class="r">'+(o.shipping===0?'Gratis':m(o.shipping))+'</td></tr><tr><td><b>Total a transferir</b></td><td class="r"><b>'+m(o.total)+(o.shipping_pending?' + envío':'')+'</b></td></tr></table>'+
-  '<div class="muted">WhatsApp: <a href="https://wa.me/'+esc(o.phone)+'" target="_blank" rel="noopener">'+esc(o.phone)+'</a> · '+esc(o.email)+(o.dni?' · DNI '+esc(o.dni):'')+'<br>'+dir+(o.notes?'<br>Nota: '+esc(o.notes):'')+
+  '<div class="muted">WhatsApp: <a href="https://wa.me/'+esc(wa(o.phone))+'" target="_blank" rel="noopener">'+esc(o.phone)+'</a> · '+esc(o.email)+(o.dni?' · DNI '+esc(o.dni):'')+'<br>'+dir+(o.notes?'<br>Nota: '+esc(o.notes):'')+
   (o.receipt_clicked_at?'<br>El cliente tocó "Enviar comprobante" el '+f(o.receipt_clicked_at):'')+(o.verified_at?'<br><b>Acreditación confirmada el '+f(o.verified_at)+'</b>':'')+(o.closed_at?'<br>Cerrado el '+f(o.closed_at):'')+'</div>'+env+'<div class="acts">'+acts+'</div><p class="err"></p></div>'}).join('');
  l.querySelectorAll('[data-a]').forEach(function(b){b.onclick=async function(){var c=b.closest('.card'),a=b.dataset.a;
   if(a==='pago_verificado'&&!confirm('¿Confirmás que la plata ya está acreditada en la cuenta? Miralo en el banco antes de confirmar.'))return;
