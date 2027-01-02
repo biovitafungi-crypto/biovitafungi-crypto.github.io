@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Panel de pedidos · BioVita Fungi</title>
+<style>
+:root{--verde:#1F3A27;--oro:#C98A20;--crema:#FEFAF5;--tinta:#26241C;--gris:#6b6759;--linea:#e7dfd2;--rojo:#a8362a;--ok:#2f6b3d}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--crema);color:var(--tinta);font-size:15px;line-height:1.45}
+header{background:var(--verde);color:var(--crema);padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+header h1{font-size:18px;margin:0;font-weight:600}
+header button{background:none;border:1px solid rgba(254,250,245,.5);color:var(--crema);border-radius:999px;padding:6px 14px;cursor:pointer}
+main{max-width:980px;margin:0 auto;padding:20px}
+.card{background:#fff;border:1px solid var(--linea);border-radius:14px;padding:18px;margin-bottom:14px}
+.center{max-width:420px;margin:60px auto}
+label{display:block;font-size:13px;color:var(--gris);margin:12px 0 4px}
+input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--linea);border-radius:10px;font:inherit;background:#fff}
+button.p{background:var(--verde);color:var(--crema);border:0;border-radius:999px;padding:11px 20px;font:inherit;font-weight:600;cursor:pointer}
+button.s{background:#fff;color:var(--tinta);border:1px solid var(--linea);border-radius:999px;padding:8px 14px;font:inherit;cursor:pointer}
+button.ok{background:var(--ok);color:#fff;border:0;border-radius:999px;padding:9px 16px;font:inherit;font-weight:600;cursor:pointer}
+button.no{background:#fff;color:var(--rojo);border:1px solid #e3c2bd;border-radius:999px;padding:8px 14px;font:inherit;cursor:pointer}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.tabs button{border:1px solid var(--linea);background:#fff;border-radius:999px;padding:8px 14px;cursor:pointer;font:inherit}
+.tabs button.on{background:var(--verde);color:var(--crema);border-color:var(--verde)}
+.badge{display:inline-block;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:600}
+.b-pendiente_transferencia{background:#fbeed3;color:#7a5410}.b-comprobante_enviado{background:#e3ecfb;color:#24457a}
+.b-pago_verificado{background:#dcefdf;color:#24582f}.b-rechazado,.b-cancelado{background:#f4dedb;color:#7e2a21}
+.row{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start}
+.muted{color:var(--gris);font-size:13px}
+table{width:100%;border-collapse:collapse;margin:10px 0}td{padding:4px 0;border-bottom:1px solid #f1ebe1}td.r{text-align:right;white-space:nowrap}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.err{color:var(--rojo);margin-top:10px;min-height:1em}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}@media(max-width:640px){.grid{grid-template-columns:1fr}}
+.warn{background:#fbeed3;border-radius:10px;padding:10px 14px;margin-bottom:12px}
+.hint{font-size:12px;color:var(--gris);margin-top:4px}
+</style>
+</head>
+<body>
+<header><h1>BioVita Fungi · Pedidos por transferencia</h1><button id="salir" hidden>Salir</button></header>
+<main id="app"><p class="muted">Cargando…</p></main>
+<script>
+var app=document.getElementById('app'),estado='comprobante_enviado',cfgCache=null;
+var LAB={pendiente_transferencia:'Pendientes de transferencia',comprobante_enviado:'Con comprobante enviado',pago_verificado:'Pago verificado',rechazado:'Rechazados',cancelado:'Cancelados'};
+function $(s,r){return (r||document).querySelector(s)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function m(n){return n==null?'a confirmar':'$'+Math.round(n).toLocaleString('es-AR')}
+function f(d){if(!d)return'';var x=new Date(d);return x.toLocaleString('es-AR',{timeZone:'America/Argentina/Buenos_Aires',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'})}
+async function api(p,b){var o={headers:{}};if(b!==undefined){o.method='POST';o.headers['Content-Type']='application/json';o.body=JSON.stringify(b)}var r=await fetch(p,o);var j=await r.json().catch(function(){return{}});if(r.status===401){login();throw new Error('x')}if(!r.ok)throw new Error(j.error||'Error');return j}
+async function init(){var e=await api('/admin/api/estado');if(!e.configurado)return activar();if(!e.sesion)return login();panel()}
+function activar(){$('#salir').hidden=true;app.innerHTML='<div class="card center"><h2>Activá tu panel</h2><p class="muted">Poné el código de activación que te pasamos una sola vez y elegí tu clave. La clave la sabés solo vos.</p><label>Código de activación</label><input id="c" autocomplete="one-time-code"><label>Tu clave (mínimo 10 caracteres)</label><input id="k" type="password" autocomplete="new-password"><label>Repetí la clave</label><input id="k2" type="password" autocomplete="new-password"><p class="err" id="er"></p><button class="p" id="go">Activar</button></div>';
+ $('#go').onclick=async function(){if($('#k').value!==$('#k2').value){$('#er').textContent='Las dos claves no coinciden.';return}try{await api('/admin/api/activar',{codigo:$('#c').value,clave:$('#k').value});panel()}catch(e){$('#er').textContent=e.message}}}
+function login(){$('#salir').hidden=true;app.innerHTML='<form class="card center" id="fl"><h2>Entrar al panel</h2><label>Clave</label><input id="k" type="password" autocomplete="current-password"><p class="err" id="er"></p><button class="p">Entrar</button></form>';
+ $('#fl').onsubmit=async function(ev){ev.preventDefault();try{await api('/admin/api/entrar',{clave:$('#k').value});panel()}catch(e){$('#er').textContent=e.message}}}
+$('#salir').onclick=async function(){await api('/admin/api/salir',{}).catch(function(){});login()};
+async function panel(){$('#salir').hidden=false;app.innerHTML='<div class="tabs" id="tabs"></div><div id="warn"></div><div id="list"></div>';await cargarCfg();pedidos()}
+async function cargarCfg(){var j=await api('/admin/api/config');cfgCache=j;var w=$('#warn');if(w)w.innerHTML=j.publico.transferencia_habilitada?(j.config.cbu?'':'<div class="warn">Falta cargar el CBU o CVU y el CUIT o CUIL en <b>Datos bancarios</b>. Mientras tanto, el checkout muestra solo el alias.</div>'):'<div class="warn">La transferencia está apagada en la web hasta que cargues titular y alias o CBU en <b>Datos bancarios</b>.</div>'}
+async function pedidos(){var j=await api('/admin/api/pedidos?estado='+(estado==='config'?'':estado));var t=$('#tabs');
+ t.innerHTML=Object.keys(LAB).map(function(k){return '<button data-e="'+k+'" class="'+(k===estado?'on':'')+'">'+LAB[k]+' ('+(j.cantidades[k]||0)+')</button>'}).join('')+'<button data-e="config" class="'+(estado==='config'?'on':'')+'">Datos bancarios y descuento</button>';
+ t.querySelectorAll('button').forEach(function(b){b.onclick=function(){estado=b.dataset.e;estado==='config'?config():pedidos()}});
+ if(estado==='config')return config();
+ var l=$('#list');if(!j.pedidos.length){l.innerHTML='<div class="card muted">No hay pedidos en esta lista.</div>';return}
+ l.innerHTML=j.pedidos.map(function(o){var dir=o.delivery==='retiro'?'Retira en Sierra de los Padres':esc([o.street,o.street_number,o.floor].filter(Boolean).join(' ')+', '+o.city+', '+o.province+' ('+o.zip+')');
+  var acts='';if(o.status==='pendiente_transferencia'||o.status==='comprobante_enviado'){acts='<button class="ok" data-a="pago_verificado">Confirmar acreditación</button>'+(o.status==='pendiente_transferencia'?'<button class="s" data-a="comprobante_enviado">Marcar comprobante recibido</button>':'')+'<button class="no" data-a="rechazado">Rechazar</button><button class="no" data-a="cancelado">Cancelar</button>'}
+  else acts='<button class="s" data-a="pendiente_transferencia">Volver a pendiente</button>';
+  var env=o.shipping_pending?'<div class="acts"><input style="max-width:180px" placeholder="Costo de envío $" data-env><button class="s" data-a="envio">Cargar envío</button></div><p class="hint">El envío está a confirmar: cargalo para recalcular el total y pasáselo al cliente por WhatsApp.</p>':'';
+  return '<div class="card" data-id="'+o.id+'"><div class="row"><div><b>#'+esc(o.number)+'</b> · '+esc(o.customer_name)+'<div class="muted">'+f(o.created_at)+'</div></div><span class="badge b-'+o.status+'">'+esc(o.estado_texto)+'</span></div>'+
+  '<table>'+o.items.map(function(i){return '<tr><td>'+i.qty+' × '+esc(i.name)+'</td><td class="r">'+m(i.price*i.qty)+'</td></tr>'}).join('')+
+  '<tr><td>Subtotal</td><td class="r">'+m(o.subtotal)+'</td></tr><tr><td>Descuento transferencia '+o.discount_pct+'%</td><td class="r">−'+m(o.discount)+'</td></tr><tr><td>Envío</td><td class="r">'+(o.shipping===0?'Gratis':m(o.shipping))+'</td></tr><tr><td><b>Total a transferir</b></td><td class="r"><b>'+m(o.total)+(o.shipping_pending?' + envío':'')+'</b></td></tr></table>'+
+  '<div class="muted">WhatsApp: <a href="https://wa.me/'+esc(o.phone)+'" target="_blank" rel="noopener">'+esc(o.phone)+'</a> · '+esc(o.email)+(o.dni?' · DNI '+esc(o.dni):'')+'<br>'+dir+(o.notes?'<br>Nota: '+esc(o.notes):'')+
+  (o.receipt_clicked_at?'<br>El cliente tocó "Enviar comprobante" el '+f(o.receipt_clicked_at):'')+(o.verified_at?'<br><b>Acreditación confirmada el '+f(o.verified_at)+'</b>':'')+(o.closed_at?'<br>Cerrado el '+f(o.closed_at):'')+'</div>'+env+'<div class="acts">'+acts+'</div><p class="err"></p></div>'}).join('');
+ l.querySelectorAll('[data-a]').forEach(function(b){b.onclick=async function(){var c=b.closest('.card'),a=b.dataset.a;
+  if(a==='pago_verificado'&&!confirm('¿Confirmás que la plata ya está acreditada en la cuenta? Miralo en el banco antes de confirmar.'))return;
+  if((a==='rechazado'||a==='cancelado')&&!confirm('¿Seguro?'))return;
+  try{await api('/admin/api/pedidos/'+c.dataset.id,a==='envio'?{accion:'envio',envio:c.querySelector('[data-env]').value}:{estado:a});pedidos()}catch(e){c.querySelector('.err').textContent=e.message}}})}
+async function config(){var j=await api('/admin/api/config');var c=j.config;$('#list').innerHTML='<div class="card"><h2>Datos bancarios</h2><p class="muted">Son los que ve el cliente al elegir transferencia. Cargalos vos: no los mandes por chat.</p><div class="grid">'+
+ fld('titular','Titular de la cuenta',c.titular)+fld('banco','Banco o billetera',c.banco)+fld('cbu','CBU o CVU (22 números)',c.cbu,'numeric')+fld('alias','Alias',c.alias)+fld('cuit','CUIT o CUIL (11 números)',c.cuit,'numeric')+fld('whatsapp','WhatsApp para comprobantes',c.whatsapp,'numeric')+
+ '</div><h2 style="margin-top:22px">Descuento y envío</h2><div class="grid">'+fld('descuento_pct','Descuento por transferencia (%)',c.descuento_pct,'decimal')+fld('envio_gratis_desde','Envío gratis desde ($)',c.envio_gratis_desde,'numeric')+fld('envio_costo_fijo','Costo de envío debajo de ese monto ($)',c.envio_costo_fijo,'numeric','Vacío: el envío queda “a confirmar por WhatsApp”.')+
+ '<div><label>Retiro sin cargo</label><select id="f_retiro_habilitado"><option value="1"'+(c.retiro_habilitado==='1'?' selected':'')+'>Ofrecer retiro</option><option value="0"'+(c.retiro_habilitado!=='1'?' selected':'')+'>No ofrecer</option></select></div></div>'+
+ '<label>Texto del retiro</label><input id="f_retiro_texto" value="'+esc(c.retiro_texto)+'"><p class="err" id="er"></p><button class="p" id="gu">Guardar</button> <span class="muted" id="okm"></span></div>';
+ $('#gu').onclick=async function(){var b={};['titular','banco','cbu','alias','cuit','whatsapp','descuento_pct','envio_gratis_desde','envio_costo_fijo','retiro_habilitado','retiro_texto'].forEach(function(k){b[k]=$('#f_'+k).value});
+  try{await api('/admin/api/config',b);$('#er').textContent='';$('#okm').textContent='Guardado '+new Date().toLocaleTimeString('es-AR');cargarCfg()}catch(e){$('#er').textContent=e.message}}}
+function fld(k,l,v,im,h){return '<div><label for="f_'+k+'">'+l+'</label><input id="f_'+k+'" value="'+esc(v)+'"'+(im?' inputmode="'+im+'"':'')+' autocomplete="off">'+(h?'<p class="hint">'+h+'</p>':'')+'</div>'}
+init().catch(function(e){app.innerHTML='<div class="card">No se pudo cargar el panel: '+esc(e.message)+'</div>'});
+</script>
+</body>
+</html>

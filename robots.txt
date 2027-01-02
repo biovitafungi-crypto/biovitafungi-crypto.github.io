@@ -1,4 +1,5 @@
 User-agent: *
+Disallow: /checkout/
 Allow: /
 
 # Buscadores de IA bienvenidos (ChatGPT, Claude, Perplexity, Gemini)
