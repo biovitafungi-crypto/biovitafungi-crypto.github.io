@@ -62,7 +62,7 @@ async function pedidos(){var j=await api('/admin/api/pedidos?estado='+(estado===
  t.querySelectorAll('button').forEach(function(b){b.onclick=function(){estado=b.dataset.e;estado==='config'?config():pedidos()}});
  if(estado==='config')return config();
  var l=$('#list');if(!j.pedidos.length){l.innerHTML='<div class="card muted">No hay pedidos en esta lista.</div>';return}
- l.innerHTML=j.pedidos.map(function(o){var dir=o.delivery==='retiro'?'Retira en Sierra de los Padres':esc([o.street,o.street_number,o.floor].filter(Boolean).join(' ')+', '+o.city+', '+o.province+' ('+o.zip+')');
+ l.innerHTML=j.pedidos.map(function(o){var dir=o.delivery==='retiro'?'Retira en Sierra de los Padres'+(o.city?' · Facturación: '+esc(o.city+', '+o.province):''):esc([o.street,o.street_number,o.floor].filter(Boolean).join(' ')+', '+o.city+', '+o.province+' ('+o.zip+')');
   var acts='';if(o.status==='pendiente_transferencia'||o.status==='comprobante_enviado'){acts='<button class="ok" data-a="pago_verificado">Confirmar acreditación</button>'+(o.status==='pendiente_transferencia'?'<button class="s" data-a="comprobante_enviado">Marcar comprobante recibido</button>':'')+'<button class="no" data-a="rechazado">Rechazar</button><button class="no" data-a="cancelado">Cancelar</button>'}
   else acts='<button class="s" data-a="pendiente_transferencia">Volver a pendiente</button>';
   var env=o.shipping_pending?'<div class="acts"><input style="max-width:180px" placeholder="Costo de envío $" data-env><button class="s" data-a="envio">Cargar envío</button></div><p class="hint">El envío está a confirmar: cargalo para recalcular el total y pasáselo al cliente por WhatsApp.</p>':'';
