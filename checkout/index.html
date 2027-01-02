@@ -9,7 +9,7 @@
 <style>
 @font-face{font-family:'Playfair Display';font-style:normal;font-weight:400 900;font-display:swap;src:url(/fonts/playfair-display-latin-wght-normal.woff2) format('woff2')}
 @font-face{font-family:'Montserrat';font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/montserrat-latin-wght-normal.woff2) format('woff2')}
-:root{--verde:#1F3A27;--oro:#C98A20;--crema:#FEFAF5;--tinta:#26241C;--gris:#6b6759;--linea:#e7dfd2;--ok:#2f6b3d;--rojo:#a8362a}
+:root{--verde:#1F3A27;--oro:#C98A20;--crema:#FEFAF5;--tinta:#26241C;--gris:#5b5749;--linea:#e7dfd2;--ok:#2f6b3d;--rojo:#a8362a}
 *{box-sizing:border-box}
 body{margin:0;font-family:Montserrat,system-ui,sans-serif;background:var(--crema);color:var(--tinta);font-size:15px;line-height:1.5}
 h1,h2,h3{font-family:'Playfair Display',Georgia,serif;font-weight:600;margin:0 0 10px}
@@ -20,7 +20,7 @@ a{color:var(--verde)}
 .top .seg{font-size:13px;color:var(--gris);display:flex;gap:6px;align-items:center}
 .w{max-width:1040px;margin:0 auto}
 main.w{padding:24px 20px 60px;display:grid;grid-template-columns:1fr 380px;gap:28px;align-items:start}
-@media(max-width:860px){main.w{grid-template-columns:1fr}.res{order:-1}}
+.mini{display:none}@media(max-width:860px){main.w{grid-template-columns:1fr;gap:0}.mini{display:flex;justify-content:space-between;gap:12px;background:#F8ECD6;border-radius:14px;padding:14px 16px;margin-bottom:16px;font-weight:600;text-decoration:none;color:var(--tinta)}.mini span:last-child{color:var(--verde);text-decoration:underline}.top .w{gap:14px}.top .seg{font-size:13px;text-align:right}}
 .card{background:#fff;border:1px solid var(--linea);border-radius:16px;padding:20px;margin-bottom:18px}
 .paso{display:flex;gap:10px;align-items:center;margin-bottom:12px}.paso span{background:var(--verde);color:var(--crema);width:26px;height:26px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:700}
 .paso h2{margin:0;font-size:21px}
@@ -29,7 +29,7 @@ main.w{padding:24px 20px 60px;display:grid;grid-template-columns:1fr 380px;gap:2
 .opc.on{border-color:var(--verde);box-shadow:0 0 0 3px rgba(31,58,39,.08)}
 .opc.off{opacity:.55;cursor:not-allowed}
 .opc .t{font-weight:800;letter-spacing:.02em;font-size:15px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.opc .tag{background:var(--oro);color:var(--tinta);border-radius:999px;font-size:11px;padding:2px 9px;font-weight:700}
+.opc .tag{background:var(--oro);color:var(--tinta);border-radius:999px;font-size:13px;padding:2px 9px;font-weight:700}
 .opc p{margin:6px 0 0;color:var(--gris);font-size:14px}
 .dot{width:18px;height:18px;border-radius:50%;border:2px solid #b9ae9b;display:inline-block;flex:none}.opc.on .dot{border:6px solid var(--verde)}
 label{display:block;font-size:13px;color:var(--gris);margin:10px 0 4px}
@@ -99,11 +99,11 @@ function init(){
 
 function form(){
  var c=read();
- if(!c.length){app.innerHTML='<div class="card vacio listo"><h2>Tu carrito está vacío</h2><p class="muted">Elegí tus extractos y volvé acá para pagar.</p><a class="btn btn-verde" href="/#productos" style="max-width:320px;margin:20px auto 0">Ver productos</a></div>';return}
+ if(!c.length){app.innerHTML='<div class="card vacio listo"><h2>Tu carrito está vacío</h2><p class="muted">Elegí tus extractos y volvé acá para pagar.</p><a class="btn btn-verde" href="/tienda/" style="max-width:320px;margin:20px auto 0">Ver productos</a></div>';return}
  var tOk=!!(cfg&&cfg.transferencia_habilitada);if(!tOk)pago="tiendanube";
  var ret=!!(cfg&&cfg.retiro_habilitado);
  app.innerHTML=
- '<div><div class="card"><div class="paso"><span>1</span><h2>¿Cómo querés pagar?</h2></div>'+
+ '<div><a class="mini" href="#res" id="mini"></a><div class="card"><div class="paso"><span>1</span><h2>¿Cómo querés pagar?</h2></div>'+
   '<label class="opc'+(pago==="transferencia"?" on":"")+(tOk?"":" off")+'"><input type="radio" name="pago" value="transferencia"'+(pago==="transferencia"?" checked":"")+(tOk?"":" disabled")+'><span class="t"><i class="dot"></i>TRANSFERENCIA BANCARIA — '+(cfg?cfg.descuento_pct:10)+'% OFF <span class="tag">Más conveniente</span></span>'+
   '<p>'+(tOk?'Transferís directo a BioVita Fungi y nos mandás el comprobante por WhatsApp. El descuento se aplica sobre los productos, antes del envío.':'Todavía no está disponible. Por ahora pagá con TiendaNube o escribinos por WhatsApp.')+'</p></label>'+
   '<label class="opc'+(pago==="tiendanube"?" on":"")+'"><input type="radio" name="pago" value="tiendanube"'+(pago==="tiendanube"?" checked":"")+'><span class="t"><i class="dot"></i>PAGAR CON TIENDANUBE</span>'+
@@ -118,19 +118,19 @@ function form(){
   '<div id="filasuc"'+(entrega==="sucursal"?"":" hidden")+'><label for="sucursal">Sucursal de Andreani donde querés retirar (opcional)</label><input type="text" id="sucursal" placeholder="Si no la sabés, te ayudamos a elegir la más cercana"></div></div>'+
   (ret?'<p class="muted" id="rettx"'+(entrega==="retiro"?"":" hidden")+'>'+esc(cfg.retiro_texto)+'. Te escribimos por WhatsApp para coordinar.</p>':'')+
   '<label for="notas">Notas (opcional)</label><textarea id="notas" rows="2" maxlength="400"></textarea><input class="hp" id="website" tabindex="-1" autocomplete="off" aria-hidden="true"></form></div>'+
- '<aside class="res"><div class="card"><h2 style="font-size:20px">Tu pedido</h2><div id="items"></div><div id="tots"></div><div id="cta"></div><p class="err" id="err"></p>'+
+ '<aside class="res" id="res"><div class="card"><h2 style="font-size:20px">Tu pedido</h2><div id="items"></div><div id="tots"></div><div id="cta"></div><p class="err" id="err"></p>'+
   '<p class="muted" style="margin-top:12px">🔒 Tus datos solo se usan para preparar y enviar tu pedido. ¿Dudas? <a href="https://wa.me/5492236887802" target="_blank" rel="noopener">Escribinos por WhatsApp</a>.</p></div></aside>';
  app.querySelectorAll('input[name=pago]').forEach(function(r){r.onchange=function(){pago=r.value;ga("add_payment_info",{payment_type:pago});form()}});
  app.querySelectorAll('input[name=entrega]').forEach(function(r){r.onchange=function(){entrega=r.value;var sm=$("#cz_modo");if(sm&&entrega!=="retiro")sm.value=entrega;$("#dir").hidden=entrega==="retiro";$("#cpcel").hidden=entrega==="retiro";$("#filacalle").hidden=entrega!=="domicilio";$("#filasuc").hidden=entrega!=="sucursal";var rt=$("#rettx");if(rt)rt.hidden=entrega!=="retiro";resumen()}});
  resumen()}
 
-function resumen(){var c=read(),t=totales();
+function resumen(){var c=read(),t=totales();var nq=c.reduce(function(s,i){return s+i.qty},0),mi=$("#mini");if(mi)mi.innerHTML="<span>"+nq+(nq===1?" producto":" productos")+" · "+money(t.sub-t.desc)+"</span><span>Ver el detalle</span>";
  $("#items").innerHTML=c.map(function(i){return'<div class="it" data-id="'+esc(i.id)+'">'+(i.img?'<img src="'+esc(i.img)+'" alt="">':"<span></span>")+'<div>'+esc(i.name)+'<br><span class="q"><button type="button" data-d="-1" aria-label="Uno menos">−</button><span>'+i.qty+'</span><button type="button" data-d="1" aria-label="Uno más">+</button></span></div><b>'+money(i.price*i.qty)+'</b></div>'}).join("");
  $("#items").querySelectorAll("[data-d]").forEach(function(b){b.onclick=function(){var id=b.closest(".it").dataset.id,c=read(),it=c.find(function(x){return x.id===id});it.qty+=Number(b.dataset.d);if(it.qty<1)c=c.filter(function(x){return x.id!==id});if(it.qty>50)it.qty=50;write(c);c.length?resumen():form()}});
  var h='<div class="row"><span>Precio de los productos</span><span>'+money(t.sub)+'</span></div>';
  if(pago==="transferencia"){h+='<div class="row desc"><span>Descuento transferencia '+t.pct+'%</span><span>−'+money(t.desc)+'</span></div><div class="row"><span>Productos con descuento</span><span>'+money(t.sub-t.desc)+'</span></div>'+
   (entrega!=="retiro"?cotizador(t):'')+
-  '<div class="row"><span>Envío'+(entrega==="retiro"?" (retiro)":entrega==="sucursal"?" (Andreani a sucursal)":" (Andreani a domicilio)")+'</span><span>'+(!t.calc?"Calculalo arriba":t.pend?"A confirmar":t.env===0?"Gratis":money(t.env))+'</span></div>'+
+  '<div class="row"><span>Envío'+(entrega==="retiro"?" (retiro)":entrega==="sucursal"?" (Andreani a sucursal)":" (Andreani a domicilio)")+'</span><span>'+(!t.calc?"Poné tu código postal":t.pend?"A confirmar":t.env===0?"Gratis":money(t.env))+'</span></div>'+
   '<div class="row tot"><span>Total a transferir</span><span>'+money(t.total)+(!t.calc||t.pend?" + envío":"")+'</span></div>'+
   (t.pend?'<p class="muted">Tu compra no llega al envío gratis (desde '+money(cfg.envio_gratis_desde)+'). Te confirmamos el costo de envío por WhatsApp según tu código postal, antes de que transfieras.</p>':'');
   $("#cta").innerHTML='<button class="btn btn-oro" id="conf" type="button">CONFIRMAR PEDIDO</button><p class="muted">Después te mostramos los datos para transferir.</p>';
