@@ -41,7 +41,7 @@ input[type=text],input[type=email],input[type=tel],select,textarea{width:100%;pa
 .row{display:flex;justify-content:space-between;margin:6px 0;font-size:14px}.row.tot{font-size:18px;font-weight:800;border-top:1px solid var(--linea);padding-top:10px;margin-top:10px}
 .row.desc{color:var(--ok);font-weight:600}.muted{color:var(--gris);font-size:13px}
 .btn{display:block;width:100%;text-align:center;border:0;border-radius:999px;padding:15px;font:800 15px Montserrat,system-ui,sans-serif;letter-spacing:.02em;cursor:pointer;text-decoration:none;margin-top:14px}
-.btn-oro{background:var(--oro);color:var(--tinta)}.btn-verde{background:var(--verde);color:var(--crema)}.btn-wa{background:#1f8f4e;color:#fff;font-size:16px;padding:17px}
+.btn-oro{background:var(--oro);color:var(--tinta)}.btn-linea{background:#fff;color:var(--verde);border:2px solid var(--verde);padding:12px;font-size:14px}.btn-verde{background:var(--verde);color:var(--crema)}.btn-wa{background:#1f8f4e;color:#fff;font-size:16px;padding:17px}
 .btn[disabled]{opacity:.6;cursor:wait}
 .err{color:var(--rojo);font-size:14px;margin-top:10px;min-height:1em}
 .vacio{text-align:center;padding:40px 20px}
@@ -126,9 +126,11 @@ function resumen(){var c=read(),t=totales();
  if(pago==="transferencia"){h+='<div class="row desc"><span>Descuento transferencia '+t.pct+'%</span><span>−'+money(t.desc)+'</span></div><div class="row"><span>Productos con descuento</span><span>'+money(t.sub-t.desc)+'</span></div>'+
   '<div class="row"><span>Envío'+(entrega==="retiro"?" (retiro)":"")+'</span><span>'+(t.pend?"A confirmar":t.env===0?"Gratis":money(t.env))+'</span></div>'+
   '<div class="row tot"><span>Total a transferir</span><span>'+money(t.total)+(t.pend?" + envío":"")+'</span></div>'+
-  (t.pend?'<p class="muted">Tu compra no llega al envío gratis (desde '+money(cfg.envio_gratis_desde)+'). Te confirmamos el costo de envío por WhatsApp según tu código postal, antes de que transfieras.</p>':'');
+  (t.pend?'<p class="muted">Tu compra no llega al envío gratis (desde '+money(cfg.envio_gratis_desde)+'). Te confirmamos el costo de envío por WhatsApp según tu código postal, antes de que transfieras.</p>'+
+   '<a class="btn btn-linea" href="https://www.andreani.com/?tab=cotizar-envio" target="_blank" rel="noopener" id="andreani">COTIZÁ TU ENVÍO EN ANDREANI</a>'+
+   '<p class="muted">Poné desde <b>7600</b> (Mar del Plata) hasta tu código postal, con un paquete de <b>15 × 10 × 8 cm</b> y <b>500 g</b>. Es la tarifa de referencia de Andreani: el costo final te lo confirmamos por WhatsApp.</p>':'');
   $("#cta").innerHTML='<button class="btn btn-oro" id="conf" type="button">CONFIRMAR PEDIDO</button><p class="muted">Después te mostramos los datos para transferir.</p>';
-  $("#conf").onclick=confirmar}
+  $("#conf").onclick=confirmar;var an=$("#andreani");if(an)an.onclick=function(){ga("cotizar_envio_andreani",{value:t.sub})}}
  else{h+='<div class="row"><span>Envío</span><span>Lo calculás en TiendaNube</span></div><div class="row tot"><span>Total</span><span>'+money(t.sub)+'</span></div><p class="muted">En TiendaNube se aplican sus promociones vigentes, como el envío gratis desde '+money(cfg?cfg.envio_gratis_desde:55000)+'.</p>';
   $("#cta").innerHTML='<a class="btn btn-verde" id="tn" href="#">PAGAR CON TIENDANUBE</a>';
   $("#tn").onclick=function(e){e.preventDefault();var c=read();if(!c.length)return;var url=TN+c.map(function(i){return i.id+"-"+i.qty}).join(",");ga("add_payment_info",{payment_type:"tiendanube",currency:"ARS",value:t.sub});write([]);location.href=url}}
