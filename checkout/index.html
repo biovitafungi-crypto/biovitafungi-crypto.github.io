@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Finalizar compra · BioVita Fungi</title>
+<meta name="robots" content="noindex,follow">
+<link rel="icon" href="/img/favicon-32.png" sizes="32x32">
+<style>
+@font-face{font-family:'Playfair Display';font-style:normal;font-weight:400 900;font-display:swap;src:url(/fonts/playfair-display-latin-wght-normal.woff2) format('woff2')}
+@font-face{font-family:'Montserrat';font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/montserrat-latin-wght-normal.woff2) format('woff2')}
+:root{--verde:#1F3A27;--oro:#C98A20;--crema:#FEFAF5;--tinta:#26241C;--gris:#6b6759;--linea:#e7dfd2;--ok:#2f6b3d;--rojo:#a8362a}
+*{box-sizing:border-box}
+body{margin:0;font-family:Montserrat,system-ui,sans-serif;background:var(--crema);color:var(--tinta);font-size:15px;line-height:1.5}
+h1,h2,h3{font-family:'Playfair Display',Georgia,serif;font-weight:600;margin:0 0 10px}
+a{color:var(--verde)}
+.top{background:#fff;border-bottom:1px solid var(--linea)}
+.top .w{display:flex;justify-content:space-between;align-items:center;padding:10px 20px}
+.top img{height:54px;width:auto}
+.top .seg{font-size:13px;color:var(--gris);display:flex;gap:6px;align-items:center}
+.w{max-width:1040px;margin:0 auto}
+main.w{padding:24px 20px 60px;display:grid;grid-template-columns:1fr 380px;gap:28px;align-items:start}
+@media(max-width:860px){main.w{grid-template-columns:1fr}.res{order:-1}}
+.card{background:#fff;border:1px solid var(--linea);border-radius:16px;padding:20px;margin-bottom:18px}
+.paso{display:flex;gap:10px;align-items:center;margin-bottom:12px}.paso span{background:var(--verde);color:var(--crema);width:26px;height:26px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:700}
+.paso h2{margin:0;font-size:21px}
+.opc{display:block;border:2px solid var(--linea);border-radius:14px;padding:16px;margin:10px 0;cursor:pointer;position:relative;background:#fff}
+.opc input{position:absolute;opacity:0}
+.opc.on{border-color:var(--verde);box-shadow:0 0 0 3px rgba(31,58,39,.08)}
+.opc.off{opacity:.55;cursor:not-allowed}
+.opc .t{font-weight:800;letter-spacing:.02em;font-size:15px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.opc .tag{background:var(--oro);color:var(--tinta);border-radius:999px;font-size:11px;padding:2px 9px;font-weight:700}
+.opc p{margin:6px 0 0;color:var(--gris);font-size:14px}
+.dot{width:18px;height:18px;border-radius:50%;border:2px solid #b9ae9b;display:inline-block;flex:none}.opc.on .dot{border:6px solid var(--verde)}
+label{display:block;font-size:13px;color:var(--gris);margin:10px 0 4px}
+input[type=text],input[type=email],input[type=tel],select,textarea{width:100%;padding:11px 12px;border:1px solid #d9cfbf;border-radius:10px;font:inherit;background:#fff;color:var(--tinta)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.g3{display:grid;grid-template-columns:2fr 1fr 1fr;gap:0 14px}@media(max-width:560px){.g2,.g3{grid-template-columns:1fr}}
+.ent{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}.ent label{margin:0;display:flex;gap:8px;align-items:center;border:1px solid #d9cfbf;border-radius:10px;padding:10px 12px;color:var(--tinta);cursor:pointer;flex:1 1 220px;font-size:14px}
+.it{display:grid;grid-template-columns:52px 1fr auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #f0e9dd;font-size:14px}.it img{width:52px;height:52px;border-radius:8px;object-fit:cover;background:#f1ebe1}
+.q{display:inline-flex;align-items:center;border:1px solid #e0d6c6;border-radius:999px;margin-top:3px}.q button{background:none;border:0;width:28px;height:28px;cursor:pointer;font-size:15px}.q span{min-width:20px;text-align:center;font-size:13px}
+.row{display:flex;justify-content:space-between;margin:6px 0;font-size:14px}.row.tot{font-size:18px;font-weight:800;border-top:1px solid var(--linea);padding-top:10px;margin-top:10px}
+.row.desc{color:var(--ok);font-weight:600}.muted{color:var(--gris);font-size:13px}
+.btn{display:block;width:100%;text-align:center;border:0;border-radius:999px;padding:15px;font:800 15px Montserrat,system-ui,sans-serif;letter-spacing:.02em;cursor:pointer;text-decoration:none;margin-top:14px}
+.btn-oro{background:var(--oro);color:var(--tinta)}.btn-verde{background:var(--verde);color:var(--crema)}.btn-wa{background:#1f8f4e;color:#fff;font-size:16px;padding:17px}
+.btn[disabled]{opacity:.6;cursor:wait}
+.err{color:var(--rojo);font-size:14px;margin-top:10px;min-height:1em}
+.vacio{text-align:center;padding:40px 20px}
+.listo{grid-column:1/-1;max-width:680px;margin:0 auto;width:100%}
+.listo h1{font-size:30px;text-align:center;letter-spacing:.01em}
+.imp{background:var(--verde);color:var(--crema);border-radius:16px;padding:18px;text-align:center;margin:14px 0}
+.imp .n{font-size:34px;font-weight:800;font-family:Montserrat,sans-serif}
+.dato{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #f0e9dd;font-size:15px}.dato b{font-weight:700;word-break:break-all}
+.cp{background:#fff;border:1px solid var(--linea);border-radius:999px;padding:6px 12px;font:600 12px Montserrat,sans-serif;cursor:pointer;flex:none}
+ol.pasos{padding-left:22px}ol.pasos li{margin:6px 0}
+.aviso{background:#fbeed3;border-radius:12px;padding:12px 14px;font-size:14px;margin-top:12px}
+.hp{position:absolute;left:-9999px}
+footer{text-align:center;color:var(--gris);font-size:13px;padding:0 20px 40px}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YWR4171XYZ"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-YWR4171XYZ');</script>
+</head>
+<body>
+<div class="top"><div class="w"><a href="/"><img src="/img/logo-biovita.webp" alt="BioVita Fungi" width="92" height="54"></a><span class="seg">🔒 Compra segura · www.biovitafungi.com</span></div></div>
+<main class="w" id="app"><p>Cargando…</p></main>
+<footer>BioVita Fungi · Mar del Plata, Argentina · ¿Dudas? <a href="https://wa.me/5492236887802" target="_blank" rel="noopener">WhatsApp +54 9 223 688-7802</a></footer>
+<script>
+(function(){
+"use strict";
+var API=window.BV_API||"https://biovita-pedidos.biovitafungi.workers.dev";
+var BASE=window.BV_BASE||"";
+var KEY="bv_carrito_v1",LAST="bv_ultimo_pedido";
+var TN="https://biovitafungi.mitiendanube.com/cart-link/";
+var app=document.getElementById("app");
+var cfg=null,cat={},pago="transferencia",entrega="domicilio";
+function $(s){return app.querySelector(s)}
+function money(n){return"$"+Math.round(n).toLocaleString("es-AR")}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function read(){try{return JSON.parse(localStorage.getItem(KEY))||[]}catch(e){return[]}}
+function write(c){localStorage.setItem(KEY,JSON.stringify(c))}
+function ga(n,p){try{if(window.gtag)gtag("event",n,p)}catch(e){}}
+
+function totales(){var c=read(),sub=c.reduce(function(s,i){return s+i.price*i.qty},0),pct=cfg?Number(cfg.descuento_pct):0;
+ var d=pago==="transferencia"?Math.round(sub*pct/100):0,env=0,pend=false;
+ if(entrega==="retiro")env=0;else if(cfg&&cfg.envio_gratis_desde&&sub>=cfg.envio_gratis_desde)env=0;else if(cfg&&cfg.envio_costo_fijo!=null)env=cfg.envio_costo_fijo;else{env=null;pend=true}
+ return{sub:sub,pct:pct,desc:d,env:env,pend:pend,total:sub-d+(env||0)}}
+
+function init(){
+ var q=new URLSearchParams(location.search),num=q.get("pedido"),t=q.get("t");
+ if(!num){try{var l=JSON.parse(localStorage.getItem(LAST)||"null");if(l&&!read().length&&q.get("ver")==="ultimo"){num=l.n;t=l.t}}catch(e){}}
+ var pc=fetch(BASE+"/checkout/productos.json",{cache:"no-cache"}).then(function(r){return r.json()}).then(function(j){(j.productos||[]).forEach(function(p){cat[p.id]=p})}).catch(function(){});
+ var pf=fetch(API+"/api/config").then(function(r){return r.json()}).then(function(j){cfg=j}).catch(function(){cfg=null});
+ if(num&&t){return fetch(API+"/api/pedidos/"+encodeURIComponent(num)+"?t="+encodeURIComponent(t)).then(function(r){return r.json()}).then(function(j){if(j.pedido)listo(j.pedido);else{history.replaceState(null,"",location.pathname);Promise.all([pc,pf]).then(form)}}).catch(function(){Promise.all([pc,pf]).then(form)})}
+ Promise.all([pc,pf]).then(function(){
+  // precios siempre del catálogo de la web
+  var c=read().filter(function(i){return cat[i.id]||!Object.keys(cat).length}).map(function(i){var p=cat[i.id];if(p){i.price=p.precio;i.name=p.nombre;i.img=p.imagen}return i});write(c);form()})}
+
+function form(){
+ var c=read();
+ if(!c.length){app.innerHTML='<div class="card vacio listo"><h2>Tu carrito está vacío</h2><p class="muted">Elegí tus extractos y volvé acá para pagar.</p><a class="btn btn-verde" href="/#productos" style="max-width:320px;margin:20px auto 0">Ver productos</a></div>';return}
+ var tOk=!!(cfg&&cfg.transferencia_habilitada);if(!tOk)pago="tiendanube";
+ var ret=!!(cfg&&cfg.retiro_habilitado);
+ app.innerHTML=
+ '<div><div class="card"><div class="paso"><span>1</span><h2>¿Cómo querés pagar?</h2></div>'+
+  '<label class="opc'+(pago==="transferencia"?" on":"")+(tOk?"":" off")+'"><input type="radio" name="pago" value="transferencia"'+(pago==="transferencia"?" checked":"")+(tOk?"":" disabled")+'><span class="t"><i class="dot"></i>TRANSFERENCIA BANCARIA — '+(cfg?cfg.descuento_pct:10)+'% OFF <span class="tag">Más conveniente</span></span>'+
+  '<p>'+(tOk?'Transferís directo a BioVita Fungi y nos mandás el comprobante por WhatsApp. El descuento se aplica sobre los productos, antes del envío.':'Todavía no está disponible. Por ahora pagá con TiendaNube o escribinos por WhatsApp.')+'</p></label>'+
+  '<label class="opc'+(pago==="tiendanube"?" on":"")+'"><input type="radio" name="pago" value="tiendanube"'+(pago==="tiendanube"?" checked":"")+'><span class="t"><i class="dot"></i>PAGAR CON TIENDANUBE</span>'+
+  '<p>Te llevamos a la tienda oficial de BioVita Fungi en TiendaNube con tus productos cargados. Pagás con los medios que ofrece ahí, con sus promociones. El '+(cfg?cfg.descuento_pct:10)+'% OFF por transferencia directa no aplica.</p></label></div>'+
+ '<form class="card" id="datos" novalidate'+(pago==="transferencia"?"":" hidden")+'><div class="paso"><span>2</span><h2>Tus datos y la entrega</h2></div>'+
+  '<div class="g2"><div><label for="nombre">Nombre y apellido</label><input type="text" id="nombre" autocomplete="name" required></div><div><label for="telefono">WhatsApp</label><input type="tel" id="telefono" autocomplete="tel" inputmode="tel" placeholder="Ej: 223 555-1234" required></div></div>'+
+  '<div class="g2"><div><label for="email">Email</label><input type="email" id="email" autocomplete="email" required></div><div><label for="dni">DNI (para el envío)</label><input type="text" id="dni" inputmode="numeric"></div></div>'+
+  '<label>Entrega</label><div class="ent"><label><input type="radio" name="entrega" value="domicilio"'+(entrega==="domicilio"?" checked":"")+'> Envío por Andreani a todo el país</label>'+(ret?'<label><input type="radio" name="entrega" value="retiro"'+(entrega==="retiro"?" checked":"")+'> Retiro sin cargo en Sierra de los Padres (Mar del Plata)</label>':'')+'</div>'+
+  '<div id="dir"'+(entrega==="domicilio"?"":" hidden")+'><div class="g3"><div><label for="calle">Calle</label><input type="text" id="calle" autocomplete="address-line1"></div><div><label for="numero">Número</label><input type="text" id="numero"></div><div><label for="piso">Piso/Depto</label><input type="text" id="piso" autocomplete="address-line2"></div></div>'+
+  '<div class="g3"><div><label for="localidad">Localidad</label><input type="text" id="localidad" autocomplete="address-level2"></div><div><label for="provincia">Provincia</label><select id="provincia" autocomplete="address-level1"><option value="">Elegí</option>'+["Buenos Aires","CABA","Catamarca","Chaco","Chubut","Córdoba","Corrientes","Entre Ríos","Formosa","Jujuy","La Pampa","La Rioja","Mendoza","Misiones","Neuquén","Río Negro","Salta","San Juan","San Luis","Santa Cruz","Santa Fe","Santiago del Estero","Tierra del Fuego","Tucumán"].map(function(p){return"<option>"+p+"</option>"}).join("")+'</select></div><div><label for="cp">Código postal</label><input type="text" id="cp" autocomplete="postal-code" inputmode="numeric"></div></div></div>'+
+  (ret?'<p class="muted" id="rettx"'+(entrega==="retiro"?"":" hidden")+'>'+esc(cfg.retiro_texto)+'. Te escribimos por WhatsApp para coordinar.</p>':'')+
+  '<label for="notas">Notas (opcional)</label><textarea id="notas" rows="2" maxlength="400"></textarea><input class="hp" id="website" tabindex="-1" autocomplete="off" aria-hidden="true"></form></div>'+
+ '<aside class="res"><div class="card"><h2 style="font-size:20px">Tu pedido</h2><div id="items"></div><div id="tots"></div><div id="cta"></div><p class="err" id="err"></p>'+
+  '<p class="muted" style="margin-top:12px">🔒 Tus datos solo se usan para preparar y enviar tu pedido. ¿Dudas? <a href="https://wa.me/5492236887802" target="_blank" rel="noopener">Escribinos por WhatsApp</a>.</p></div></aside>';
+ app.querySelectorAll('input[name=pago]').forEach(function(r){r.onchange=function(){pago=r.value;ga("add_payment_info",{payment_type:pago});form()}});
+ app.querySelectorAll('input[name=entrega]').forEach(function(r){r.onchange=function(){entrega=r.value;$("#dir").hidden=entrega!=="domicilio";var rt=$("#rettx");if(rt)rt.hidden=entrega!=="retiro";resumen()}});
+ resumen()}
+
+function resumen(){var c=read(),t=totales();
+ $("#items").innerHTML=c.map(function(i){return'<div class="it" data-id="'+esc(i.id)+'">'+(i.img?'<img src="'+esc(i.img)+'" alt="">':"<span></span>")+'<div>'+esc(i.name)+'<br><span class="q"><button type="button" data-d="-1" aria-label="Uno menos">−</button><span>'+i.qty+'</span><button type="button" data-d="1" aria-label="Uno más">+</button></span></div><b>'+money(i.price*i.qty)+'</b></div>'}).join("");
+ $("#items").querySelectorAll("[data-d]").forEach(function(b){b.onclick=function(){var id=b.closest(".it").dataset.id,c=read(),it=c.find(function(x){return x.id===id});it.qty+=Number(b.dataset.d);if(it.qty<1)c=c.filter(function(x){return x.id!==id});if(it.qty>50)it.qty=50;write(c);c.length?resumen():form()}});
+ var h='<div class="row"><span>Precio de los productos</span><span>'+money(t.sub)+'</span></div>';
+ if(pago==="transferencia"){h+='<div class="row desc"><span>Descuento transferencia '+t.pct+'%</span><span>−'+money(t.desc)+'</span></div><div class="row"><span>Productos con descuento</span><span>'+money(t.sub-t.desc)+'</span></div>'+
+  '<div class="row"><span>Envío'+(entrega==="retiro"?" (retiro)":"")+'</span><span>'+(t.pend?"A confirmar":t.env===0?"Gratis":money(t.env))+'</span></div>'+
+  '<div class="row tot"><span>Total a transferir</span><span>'+money(t.total)+(t.pend?" + envío":"")+'</span></div>'+
+  (t.pend?'<p class="muted">Tu compra no llega al envío gratis (desde '+money(cfg.envio_gratis_desde)+'). Te confirmamos el costo de envío por WhatsApp según tu código postal, antes de que transfieras.</p>':'');
+  $("#cta").innerHTML='<button class="btn btn-oro" id="conf" type="button">CONFIRMAR PEDIDO</button><p class="muted">Después te mostramos los datos para transferir.</p>';
+  $("#conf").onclick=confirmar}
+ else{h+='<div class="row"><span>Envío</span><span>Lo calculás en TiendaNube</span></div><div class="row tot"><span>Total</span><span>'+money(t.sub)+'</span></div><p class="muted">En TiendaNube se aplican sus promociones vigentes, como el envío gratis desde '+money(cfg?cfg.envio_gratis_desde:55000)+'.</p>';
+  $("#cta").innerHTML='<a class="btn btn-verde" id="tn" href="#">PAGAR CON TIENDANUBE</a>';
+  $("#tn").onclick=function(e){e.preventDefault();var c=read();if(!c.length)return;var url=TN+c.map(function(i){return i.id+"-"+i.qty}).join(",");ga("add_payment_info",{payment_type:"tiendanube",currency:"ARS",value:t.sub});write([]);location.href=url}}
+ $("#tots").innerHTML=h}
+
+function val(id){var e=$("#"+id);return e?e.value.trim():""}
+function confirmar(){var err=$("#err");err.textContent="";var b=$("#conf");
+ var cli={nombre:val("nombre"),telefono:val("telefono"),email:val("email"),dni:val("dni"),entrega:entrega,calle:val("calle"),numero:val("numero"),piso:val("piso"),localidad:val("localidad"),provincia:val("provincia"),cp:val("cp"),notas:val("notas")};
+ var falt=[];if(cli.nombre.length<3)falt.push("nombre y apellido");if(cli.telefono.replace(/\D/g,"").length<8)falt.push("WhatsApp");if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cli.email))falt.push("email");
+ if(entrega==="domicilio"){if(!cli.calle)falt.push("calle");if(!cli.numero)falt.push("número");if(!cli.localidad)falt.push("localidad");if(!cli.provincia)falt.push("provincia");if(!/^[A-Za-z]?\d{4}[A-Za-z]{0,3}$/.test(cli.cp))falt.push("código postal")}
+ if(falt.length){err.textContent="Completá: "+falt.join(", ")+".";$("#datos").scrollIntoView({behavior:"smooth"});return}
+ b.disabled=true;b.textContent="Confirmando…";
+ fetch(API+"/api/pedidos",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({items:read().map(function(i){return{id:i.id,qty:i.qty}}),cliente:cli,website:val("website")})})
+ .then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j}})}).then(function(x){
+  if(!x.ok||!x.j.pedido){throw new Error(x.j.error||"No pudimos confirmar el pedido.")}
+  var p=x.j.pedido;write([]);localStorage.setItem(LAST,JSON.stringify({n:p.numero,t:p.token}));
+  history.replaceState(null,"",location.pathname+"?pedido="+encodeURIComponent(p.numero)+"&t="+encodeURIComponent(p.token));
+  ga("pedido_transferencia",{currency:"ARS",value:p.total,transaction_id:p.numero});
+  try{if(window.fbq)fbq("track","Lead",{value:p.total,currency:"ARS"})}catch(e){}
+  listo(p);window.scrollTo(0,0)})
+ .catch(function(e){err.textContent=e.message+" Si sigue fallando, podés pagar con TiendaNube o escribirnos por WhatsApp.";b.disabled=false;b.textContent="CONFIRMAR PEDIDO"})}
+
+function dato(l,v,cp){return v?'<div class="dato"><span>'+l+'<br><b>'+esc(v)+'</b></span>'+(cp?'<button class="cp" type="button" data-cp="'+esc(v)+'">Copiar</button>':'')+'</div>':''}
+function listo(p){
+ var b=p.banco||{},pagado=p.estado==="pago_verificado";
+ app.innerHTML='<div class="listo">'+
+ (pagado?'<h1>¡Tu pago está confirmado!</h1><p style="text-align:center">Pedido <b>#'+esc(p.numero)+'</b>. Ya lo estamos preparando.</p>':
+ (p.estado==="rechazado"||p.estado==="cancelado")?'<h1>Pedido #'+esc(p.numero)+'</h1><p style="text-align:center">'+esc(p.estado_texto)+'. Si tenés dudas, escribinos por WhatsApp.</p>':
+ '<h1>¡TU PEDIDO ESTÁ CASI LISTO!</h1><p style="text-align:center">Pedido <b>#'+esc(p.numero)+'</b> a nombre de '+esc(p.nombre)+'</p>'+
+ '<div class="imp"><div>Importe exacto a transferir</div><div class="n">'+money(p.total)+'</div>'+(p.envio_a_confirmar?'<div>+ envío, que te confirmamos por WhatsApp</div>':'')+'<button class="cp" type="button" data-cp="'+Math.round(p.total)+'" style="margin-top:8px">Copiar importe</button></div>'+
+ '<div class="card"><h2 style="font-size:20px">Datos para transferir</h2>'+dato("Alias",b.alias,1)+dato("CBU / CVU",b.cbu,1)+dato("Titular",b.titular)+dato("Banco",b.banco)+dato("CUIT / CUIL",b.cuit,1)+'</div>'+
+ '<div class="card"><h2 style="font-size:20px">Para completar la compra</h2><ol class="pasos"><li>Realizá la transferencia por el importe indicado.</li><li>Enviá el comprobante a nuestro WhatsApp oficial.</li><li>Nuestro equipo verificará el ingreso del dinero.</li><li>Una vez acreditado, confirmaremos tu pedido y comenzaremos a prepararlo.</li></ol>'+
+ '<a class="btn btn-wa" id="wa" href="'+esc(p.whatsapp_url)+'" target="_blank" rel="noopener">ENVIAR COMPROBANTE POR WHATSAPP</a>'+
+ '<p class="muted" style="text-align:center">Se abre WhatsApp con tu pedido escrito. Adjuntá la imagen o el PDF del comprobante y enviá.</p>'+
+ '<div class="aviso">Tu pedido queda <b>pendiente de verificación</b> hasta que confirmemos que el dinero ingresó a la cuenta.</div></div>')+
+ '<div class="card"><h2 style="font-size:18px">Resumen</h2>'+p.items.map(function(i){return'<div class="row"><span>'+i.qty+' × '+esc(i.name)+'</span><span>'+money(i.price*i.qty)+'</span></div>'}).join("")+
+ '<div class="row"><span>Precio de los productos</span><span>'+money(p.subtotal)+'</span></div><div class="row desc"><span>Descuento transferencia '+p.descuento_pct+'%</span><span>−'+money(p.descuento)+'</span></div><div class="row"><span>Envío</span><span>'+(p.envio_a_confirmar?"A confirmar":p.envio===0?"Gratis":money(p.envio))+'</span></div><div class="row tot"><span>Total</span><span>'+money(p.total)+(p.envio_a_confirmar?" + envío":"")+'</span></div></div>'+
+ '<p style="text-align:center"><a href="/">Volver a www.biovitafungi.com</a></p></div>';
+ app.querySelectorAll("[data-cp]").forEach(function(x){x.onclick=function(){var v=x.dataset.cp;(navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).then(function(){x.textContent="¡Copiado!";setTimeout(function(){x.textContent=x.textContent==="¡Copiado!"?"Copiar":x.textContent},1800)}).catch(function(){prompt("Copiá el dato:",v)})}});
+ var wa=$("#wa");if(wa)wa.addEventListener("click",function(){ga("enviar_comprobante",{transaction_id:p.numero});try{fetch(API+"/api/pedidos/"+encodeURIComponent(p.numero)+"/comprobante",{method:"POST",keepalive:true,headers:{"Content-Type":"application/json"},body:JSON.stringify({token:p.token})})}catch(e){}})}
+init();
+})();
+</script>
+</body>
+</html>
