@@ -41,7 +41,7 @@ input[type=text],input[type=email],input[type=tel],select,textarea{width:100%;pa
 .row{display:flex;justify-content:space-between;margin:6px 0;font-size:14px}.row.tot{font-size:18px;font-weight:800;border-top:1px solid var(--linea);padding-top:10px;margin-top:10px}
 .row.desc{color:var(--ok);font-weight:600}.muted{color:var(--gris);font-size:13px}
 .btn{display:block;width:100%;text-align:center;border:0;border-radius:999px;padding:15px;font:800 15px Montserrat,system-ui,sans-serif;letter-spacing:.02em;cursor:pointer;text-decoration:none;margin-top:14px}
-.btn-oro{background:var(--oro);color:var(--tinta)}.btn-verde{background:var(--verde);color:var(--crema)}.btn-wa{background:#1f8f4e;color:#fff;font-size:16px;padding:17px}
+.btn-oro{background:var(--oro);color:var(--tinta)}.cz{border:1px solid var(--linea);border-radius:12px;padding:12px;margin:10px 0;background:#fbf7f0}.cz-t{font-weight:700;font-size:14px;margin-bottom:8px}.cz-f{display:flex;gap:6px;flex-wrap:wrap}.cz-f input{flex:1 1 110px;min-width:0;padding:9px 10px;border:1px solid #d9cfbf;border-radius:10px;font:inherit}.cz-f select{flex:1 1 100px;padding:9px 8px;border:1px solid #d9cfbf;border-radius:10px;font:inherit;background:#fff}.cz-f button{background:var(--verde);color:var(--crema);border:0;border-radius:999px;padding:9px 16px;font:700 14px Montserrat,sans-serif;cursor:pointer}.cz .err{margin:6px 0 0;min-height:0}.cz-res{margin-top:8px;font-size:14px}.btn-verde{background:var(--verde);color:var(--crema)}.btn-wa{background:#1f8f4e;color:#fff;font-size:16px;padding:17px}
 .btn[disabled]{opacity:.6;cursor:wait}
 .err{color:var(--rojo);font-size:14px;margin-top:10px;min-height:1em}
 .vacio{text-align:center;padding:40px 20px}
@@ -71,7 +71,8 @@ var BASE=window.BV_BASE||"";
 var KEY="bv_carrito_v1",LAST="bv_ultimo_pedido";
 var TN="https://biovitafungi.mitiendanube.com/cart-link/";
 var app=document.getElementById("app");
-var cfg=null,cat={},pago="transferencia",entrega="domicilio";
+var cfg=null,cat={},pago="transferencia",entrega="domicilio",cpCalc="";
+var CPRE=/^[A-Za-z]?\d{4}[A-Za-z]{0,3}$/;
 function $(s){return app.querySelector(s)}
 function money(n){return"$"+Math.round(n).toLocaleString("es-AR")}
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
@@ -82,8 +83,9 @@ function ga(n,p){try{if(window.gtag)gtag("event",n,p)}catch(e){}}
 function totales(){var c=read(),sub=c.reduce(function(s,i){return s+i.price*i.qty},0),pct=cfg?Number(cfg.descuento_pct):0;
  var d=pago==="transferencia"?Math.round(sub*pct/100):0,env=0,pend=false;
  var fijo=cfg?(entrega==="sucursal"?cfg.envio_sucursal:cfg.envio_costo_fijo):null;
- if(entrega==="retiro")env=0;else if(cfg&&cfg.envio_gratis_desde&&sub>=cfg.envio_gratis_desde)env=0;else if(fijo!=null)env=fijo;else{env=null;pend=true}
- return{sub:sub,pct:pct,desc:d,env:env,pend:pend,total:sub-d+(env||0)}}
+ var calc=entrega==="retiro"||!!cpCalc;
+ if(entrega==="retiro")env=0;else if(!cpCalc)env=null;else if(cfg&&cfg.envio_gratis_desde&&sub>=cfg.envio_gratis_desde)env=0;else if(fijo!=null)env=fijo;else{env=null;pend=true}
+ return{sub:sub,pct:pct,desc:d,env:env,pend:pend,calc:calc,total:sub-d+(env||0)}}
 
 function init(){
  var q=new URLSearchParams(location.search),num=q.get("pedido"),t=q.get("t");
@@ -109,7 +111,7 @@ function form(){
  '<form class="card" id="datos" novalidate'+(pago==="transferencia"?"":" hidden")+'><div class="paso"><span>2</span><h2>Tus datos y la entrega</h2></div>'+
   '<div class="g2"><div><label for="nombre">Nombre y apellido</label><input type="text" id="nombre" autocomplete="name" required></div><div><label for="telefono">WhatsApp</label><input type="tel" id="telefono" autocomplete="tel" inputmode="tel" placeholder="Ej: 223 555-1234" required></div></div>'+
   '<div class="g2"><div><label for="email">Email</label><input type="email" id="email" autocomplete="email" required></div><div><label for="dni">DNI (para el envío)</label><input type="text" id="dni" inputmode="numeric"></div></div>'+
-  '<label>Entrega</label><div class="ent"><label><input type="radio" name="entrega" value="domicilio"'+(entrega==="domicilio"?" checked":"")+'> Andreani a domicilio'+precioEnv("domicilio")+'</label><label><input type="radio" name="entrega" value="sucursal"'+(entrega==="sucursal"?" checked":"")+'> Andreani a sucursal'+precioEnv("sucursal")+'</label>'+(ret?'<label><input type="radio" name="entrega" value="retiro"'+(entrega==="retiro"?" checked":"")+'> Retiro sin cargo en Sierra de los Padres (Mar del Plata)</label>':'')+'</div>'+
+  '<label>Entrega</label><div class="ent"><label><input type="radio" name="entrega" value="domicilio"'+(entrega==="domicilio"?" checked":"")+'> Andreani a domicilio</label><label><input type="radio" name="entrega" value="sucursal"'+(entrega==="sucursal"?" checked":"")+'> Andreani a sucursal</label>'+(ret?'<label><input type="radio" name="entrega" value="retiro"'+(entrega==="retiro"?" checked":"")+'> Retiro sin cargo en Sierra de los Padres (Mar del Plata)</label>':'')+'</div>'+
   '<p class="muted" id="envnota">'+(cfg&&cfg.envio_gratis_desde?'Envío gratis por Andreani, a domicilio o a sucursal, en compras desde '+money(cfg.envio_gratis_desde)+'.':'')+'</p>'+
   '<div id="dir"'+(entrega!=="retiro"?"":" hidden")+'><div class="g3" id="filacalle"'+(entrega==="domicilio"?"":" hidden")+'><div><label for="calle">Calle</label><input type="text" id="calle" autocomplete="address-line1"></div><div><label for="numero">Número</label><input type="text" id="numero"></div><div><label for="piso">Piso/Depto</label><input type="text" id="piso" autocomplete="address-line2"></div></div>'+
   '<div class="g3"><div><label for="localidad">Localidad</label><input type="text" id="localidad" autocomplete="address-level2"></div><div><label for="provincia">Provincia</label><select id="provincia" autocomplete="address-level1"><option value="">Elegí</option>'+["Buenos Aires","CABA","Catamarca","Chaco","Chubut","Córdoba","Corrientes","Entre Ríos","Formosa","Jujuy","La Pampa","La Rioja","Mendoza","Misiones","Neuquén","Río Negro","Salta","San Juan","San Luis","Santa Cruz","Santa Fe","Santiago del Estero","Tierra del Fuego","Tucumán"].map(function(p){return"<option>"+p+"</option>"}).join("")+'</select></div><div><label for="cp">Código postal</label><input type="text" id="cp" autocomplete="postal-code" inputmode="numeric"></div></div>'+
@@ -119,7 +121,7 @@ function form(){
  '<aside class="res"><div class="card"><h2 style="font-size:20px">Tu pedido</h2><div id="items"></div><div id="tots"></div><div id="cta"></div><p class="err" id="err"></p>'+
   '<p class="muted" style="margin-top:12px">🔒 Tus datos solo se usan para preparar y enviar tu pedido. ¿Dudas? <a href="https://wa.me/5492236887802" target="_blank" rel="noopener">Escribinos por WhatsApp</a>.</p></div></aside>';
  app.querySelectorAll('input[name=pago]').forEach(function(r){r.onchange=function(){pago=r.value;ga("add_payment_info",{payment_type:pago});form()}});
- app.querySelectorAll('input[name=entrega]').forEach(function(r){r.onchange=function(){entrega=r.value;$("#dir").hidden=entrega==="retiro";$("#filacalle").hidden=entrega!=="domicilio";$("#filasuc").hidden=entrega!=="sucursal";var rt=$("#rettx");if(rt)rt.hidden=entrega!=="retiro";resumen()}});
+ app.querySelectorAll('input[name=entrega]').forEach(function(r){r.onchange=function(){entrega=r.value;var sm=$("#cz_modo");if(sm&&entrega!=="retiro")sm.value=entrega;$("#dir").hidden=entrega==="retiro";$("#filacalle").hidden=entrega!=="domicilio";$("#filasuc").hidden=entrega!=="sucursal";var rt=$("#rettx");if(rt)rt.hidden=entrega!=="retiro";resumen()}});
  resumen()}
 
 function resumen(){var c=read(),t=totales();
@@ -127,23 +129,34 @@ function resumen(){var c=read(),t=totales();
  $("#items").querySelectorAll("[data-d]").forEach(function(b){b.onclick=function(){var id=b.closest(".it").dataset.id,c=read(),it=c.find(function(x){return x.id===id});it.qty+=Number(b.dataset.d);if(it.qty<1)c=c.filter(function(x){return x.id!==id});if(it.qty>50)it.qty=50;write(c);c.length?resumen():form()}});
  var h='<div class="row"><span>Precio de los productos</span><span>'+money(t.sub)+'</span></div>';
  if(pago==="transferencia"){h+='<div class="row desc"><span>Descuento transferencia '+t.pct+'%</span><span>−'+money(t.desc)+'</span></div><div class="row"><span>Productos con descuento</span><span>'+money(t.sub-t.desc)+'</span></div>'+
-  '<div class="row"><span>Envío'+(entrega==="retiro"?" (retiro)":entrega==="sucursal"?" (Andreani a sucursal)":" (Andreani a domicilio)")+'</span><span>'+(t.pend?"A confirmar":t.env===0?"Gratis":money(t.env))+'</span></div>'+
-  '<div class="row tot"><span>Total a transferir</span><span>'+money(t.total)+(t.pend?" + envío":"")+'</span></div>'+
+  (entrega!=="retiro"?cotizador(t):'')+
+  '<div class="row"><span>Envío'+(entrega==="retiro"?" (retiro)":entrega==="sucursal"?" (Andreani a sucursal)":" (Andreani a domicilio)")+'</span><span>'+(!t.calc?"Calculalo arriba":t.pend?"A confirmar":t.env===0?"Gratis":money(t.env))+'</span></div>'+
+  '<div class="row tot"><span>Total a transferir</span><span>'+money(t.total)+(!t.calc||t.pend?" + envío":"")+'</span></div>'+
   (t.pend?'<p class="muted">Tu compra no llega al envío gratis (desde '+money(cfg.envio_gratis_desde)+'). Te confirmamos el costo de envío por WhatsApp según tu código postal, antes de que transfieras.</p>':'');
   $("#cta").innerHTML='<button class="btn btn-oro" id="conf" type="button">CONFIRMAR PEDIDO</button><p class="muted">Después te mostramos los datos para transferir.</p>';
   $("#conf").onclick=confirmar}
+ $("#tots").innerHTML=h;
+ var cb=$("#cz_btn");if(cb)cb.onclick=function(){var cp=$("#cz_cp").value.trim().toUpperCase(),md=$("#cz_modo").value,er=$("#cz_err");
+   if(!CPRE.test(cp)){er.textContent="Poné un código postal válido, por ejemplo 7600.";return}
+   er.textContent="";cpCalc=cp;entrega=md;var f=$("#cp");if(f&&!f.value)f.value=cp;
+   var r=app.querySelector('input[name=entrega][value="'+md+'"]');if(r){r.checked=true;r.onchange()}else resumen();
+   ga("calcular_envio",{modo:md})};
+ if(pago==="transferencia")return
  else{h+='<div class="row"><span>Envío</span><span>Lo calculás en TiendaNube</span></div><div class="row tot"><span>Total</span><span>'+money(t.sub)+'</span></div><p class="muted">En TiendaNube se aplican sus promociones vigentes, como el envío gratis desde '+money(cfg?cfg.envio_gratis_desde:55000)+'.</p>';
   $("#cta").innerHTML='<a class="btn btn-verde" id="tn" href="#">PAGAR CON TIENDANUBE</a>';
   $("#tn").onclick=function(e){e.preventDefault();var c=read();if(!c.length)return;var url=TN+c.map(function(i){return i.id+"-"+i.qty}).join(",");ga("add_payment_info",{payment_type:"tiendanube",currency:"ARS",value:t.sub});write([]);location.href=url}}
  $("#tots").innerHTML=h}
 
-function precioEnv(k){if(!cfg)return"";var v=k==="sucursal"?cfg.envio_sucursal:cfg.envio_costo_fijo;return v!=null?' · <b>'+money(v)+'</b>':""}
+function cotizador(t){var md=entrega==="sucursal"?"sucursal":"domicilio";
+ var res="";if(t.calc){res='<div class="cz-res">Andreani '+(md==="sucursal"?"a sucursal":"a domicilio")+' · CP '+esc(cpCalc)+': <b>'+(t.pend?"a confirmar":t.env===0?"Gratis":money(t.env))+'</b>'+(t.env===0?'<br><span class="muted">Tu compra tiene envío gratis por superar '+money(cfg.envio_gratis_desde)+'.</span>':(cfg&&cfg.envio_gratis_desde?'<br><span class="muted">Gratis en compras desde '+money(cfg.envio_gratis_desde)+'.</span>':''))+'</div>'}
+ return '<div class="cz"><div class="cz-t">Calculá tu envío por Andreani</div><div class="cz-f"><input type="text" id="cz_cp" inputmode="numeric" maxlength="8" placeholder="Tu código postal" value="'+esc(cpCalc||val("cp"))+'"><select id="cz_modo"><option value="domicilio"'+(md==="domicilio"?" selected":"")+'>A domicilio</option><option value="sucursal"'+(md==="sucursal"?" selected":"")+'>A sucursal</option></select><button type="button" id="cz_btn">Calcular</button></div><p class="err" id="cz_err"></p>'+res+'</div>'}
 function val(id){var e=$("#"+id);return e?e.value.trim():""}
 function confirmar(){var err=$("#err");err.textContent="";var b=$("#conf");
  var cli={nombre:val("nombre"),telefono:val("telefono"),email:val("email"),dni:val("dni"),entrega:entrega,calle:val("calle"),numero:val("numero"),piso:val("piso"),localidad:val("localidad"),provincia:val("provincia"),cp:val("cp"),sucursal:val("sucursal"),notas:val("notas")};
  var falt=[];if(cli.nombre.length<3)falt.push("nombre y apellido");if(cli.telefono.replace(/\D/g,"").length<8)falt.push("WhatsApp");if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cli.email))falt.push("email");
  if(entrega==="domicilio"){if(!cli.calle)falt.push("calle");if(!cli.numero)falt.push("número")}
  if(entrega!=="retiro"){if(!cli.localidad)falt.push("localidad");if(!cli.provincia)falt.push("provincia");if(!/^[A-Za-z]?\d{4}[A-Za-z]{0,3}$/.test(cli.cp))falt.push("código postal")}
+ if(!falt.length&&entrega!=="retiro"&&cpCalc!==cli.cp.toUpperCase()){cpCalc=cli.cp.toUpperCase();resumen();err.textContent="Revisá el envío para tu código postal y volvé a tocar Confirmar pedido.";return}
  if(falt.length){err.textContent="Completá: "+falt.join(", ")+".";$("#datos").scrollIntoView({behavior:"smooth"});return}
  b.disabled=true;b.textContent="Confirmando…";
  fetch(API+"/api/pedidos",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({items:read().map(function(i){return{id:i.id,qty:i.qty}}),cliente:cli,website:val("website")})})
